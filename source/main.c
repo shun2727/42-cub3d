@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/06 19:00:13 by syee              #+#    #+#             */
-/*   Updated: 2026/10/16 20:14:05 by syee             ###   ########.fr       */
+/*   Updated: 2026/11/30 20:13:46 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,12 +20,12 @@ int main(int argc, char **argv)
 	texture = (t_texture){0};
 	
 	if (argc != 2 || chr_count('.', "argv[1]") > 0 || !(ft_rstrstr(".cub", argv[1], 4)))
-		return (ft_printf("Invalid file type"), 1);
+		return (ft_printf("Invalid file type\n"), 1);
 		
 	if (read_file(argv[1], &texture) == -1)
 		return (1);
 	
-	render(&texture);
+	//render(&texture);
 	
 	return (0);
 }

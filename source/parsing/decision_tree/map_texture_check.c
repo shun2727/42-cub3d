@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/22 19:34:18 by syee              #+#    #+#             */
-/*   Updated: 2026/11/29 18:26:56 by syee             ###   ########.fr       */
+/*   Updated: 2026/11/30 20:22:02 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,29 +22,29 @@ void	read_file_txt(int *flag, char *str, t_texture *texture, int *txt_cnt)
 	int		x;
 
 	init_txt_compare(txt_compare);
-	x = feed_texture(str, texture, txt_compare);
 	if (!ft_strchr(str, '\n'))
+	{
 		mod_flag_fulfilled(flag, "Error : incomplete file\n", TEXTURE_ERROR);
+		return ;
+	}
+	x = feed_texture(str, texture, txt_compare);
+	if (x == 1 && *str != '\n')
+		found_non_texture(str, flag);
 	else
 	{
-		if (x == 1 && ft_strlen(str) != 1)
-			found_non_texture(str, flag);
-		else
-		{
-			*txt_cnt = *txt_cnt * x;
-			if ((*txt_cnt == 1000000 && vald_txt(texture) != 0) || *txt_cnt < 0)
-				*flag = TEXTURE_ERROR;
-			else if (*txt_cnt == 1000000 && vald_txt(texture) == 0)
-				*flag = CHECKING_MAP_CONTENT;
-		}
+		*txt_cnt = *txt_cnt * x;
+		if ((*txt_cnt == 1000000 && vald_txt(texture) != 0) || *txt_cnt < 0)
+			*flag = TEXTURE_ERROR;
+		else if (*txt_cnt == 1000000 && vald_txt(texture) == 0)
+			*flag = CHECKING_MAP_CONTENT;
 	}
 }
 
 void	found_non_texture(char *str, int *flag)
 {
 	if (check_map_texture(str) == 0)
-		ft_printf("Map initialialized before texture");
+		ft_printf("Error : Map initialialized before texture\n");
 	else
-		ft_printf("Error : invalid values found in file : %s", str);
+		ft_printf("Error : invalid values found in file : %s\n", str);
 	*flag = TEXTURE_ERROR;
 }

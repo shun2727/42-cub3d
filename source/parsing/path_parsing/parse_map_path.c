@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 22:03:35 by syee              #+#    #+#             */
-/*   Updated: 2026/11/29 20:26:35 by syee             ###   ########.fr       */
+/*   Updated: 2026/11/30 16:44:26 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ int	feed_map(char (*map)[MAP_SIZE][MAP_SIZE], char *str, t_texture *texture)
 	else
 		map_len = ft_strlen(str);
 	if (map_len >= MAP_SIZE - 2 || row >= MAP_SIZE - 2)
-		return (ft_printf("Error : Map too large, Enter a 100x100 size."), 1);
+		return (ft_printf("Error : Map too large, Enter a 100x100 size\n"), 1);
 	while (*str != '\n' && *str != '\0')
 	{
 		(*map)[row + 1][col + 1] = *str++;
@@ -68,7 +68,7 @@ int	feed_map(char (*map)[MAP_SIZE][MAP_SIZE], char *str, t_texture *texture)
 			if (texture->player_x == 0 || texture->player_y == 0)
 				add_player_info(col, row, (*map)[row + 1][col + 1], texture);
 			else
-				return (ft_printf("Error : Multiple player pos found"), 1);
+				return (ft_printf("Error : Multiple player pos found\n"), 1);
 		}
 		col++;
 	}
@@ -90,11 +90,11 @@ int	validate_map(char (*ori_map)[MAP_SIZE][MAP_SIZE], t_texture *texture)
 	char	map_copy[MAP_SIZE][MAP_SIZE];
 
 	if (texture->player_x == 0 || texture->player_y == 0)
-		return (ft_printf("Error : Player position not included"), 1);
+		return (ft_printf("Error : Player position not included\n"), 1);
 	dup_map(*ori_map, &map_copy);
 	flood_outside_map(0, 0, &map_copy);
 	if (flood_inside_map(texture->player_y, texture->player_x, &map_copy) == 1)
-		return (ft_printf("Error : walls of map are not closed."), 1);
+		return (ft_printf("Error : walls of map are not closed\n"), 1);
 	else
 		flood_inside_map(texture->player_y, texture->player_x, ori_map);
 	return (0);

@@ -11,13 +11,15 @@ source/helper_functions/chr_count.c \
 source/helper_functions/ft_rstrstr.c \
 source/helper_functions/ft_strdup_nl.c \
 source/helper_functions/is_blank_line.c \
-source/helper_functions/print_err.c \
 source/parsing/decision_tree/read_file.c \
+source/parsing/decision_tree/mod_flag_fulfilled.c \
 source/parsing/path_parsing/parse_map_path.c \
+source/parsing/path_parsing/add_player_info.c \
 source/parsing/decision_tree/map_path_check.c \
 source/parsing/decision_tree/map_texture_check.c \
 source/parsing/texture_parsing/parse_map_texture.c \
 source/parsing/path_parsing/validate_map_path.c \
+source/parsing/path_parsing/map_flood.c \
 source/parsing/clean_up/clean_up_and_debug.c \
 source/rendering/init.c \
 source/rendering/put_pixel.c \
