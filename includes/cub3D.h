@@ -91,7 +91,7 @@ void	add_player_info(int x, int y, char pos, t_texture *texture);
 int		check_position(int row, int col, char (*map)[MAP_SIZE][MAP_SIZE]);
 
 //validate_map_path.c
-void	dup_map(char ori_map[MAP_SIZE][MAP_SIZE], char (*map_copy)[MAP_SIZE][MAP_SIZE]);
+bool	dup_map(char ori_map[MAP_SIZE][MAP_SIZE], char (*map_copy)[MAP_SIZE][MAP_SIZE]);
 void	flood_outside_map(int row, int col, char (*map)[MAP_SIZE][MAP_SIZE]); 
 int		flood_inside_map (int row, int col, char (*map)[MAP_SIZE][MAP_SIZE]);
 bool	is_inside(int row, int col, char map[MAP_SIZE][MAP_SIZE]);
