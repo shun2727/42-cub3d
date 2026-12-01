@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/06 20:48:22 by syee              #+#    #+#             */
-/*   Updated: 2026/10/06 23:52:18 by syee             ###   ########.fr       */
+/*   Updated: 2026/11/29 20:00:49 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,6 @@ void	print_struct_debug(t_texture *texture)
 	printf("player_x : %d\n", texture->player_x);
 	printf("player direction : %c\n", texture->player_dir);
 	print_map_debug(texture->map);
-		
 }
 
 void	print_map_debug(char map[MAP_SIZE][MAP_SIZE])

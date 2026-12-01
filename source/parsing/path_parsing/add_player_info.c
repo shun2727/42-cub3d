@@ -1,19 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   print_err.c                                        :+:      :+:    :+:   */
+/*   add_player_info.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/09/22 21:09:43 by syee              #+#    #+#             */
-/*   Updated: 2026/09/22 23:04:19 by syee             ###   ########.fr       */
+/*   Created: 2026/11/29 20:24:11 by syee              #+#    #+#             */
+/*   Updated: 2026/11/29 20:48:53 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3D.h"
 
-void	print_err(char *str)
+void	add_player_info(int x, int y, char pos, t_texture *texture)
 {
-	ft_printf("Error: %s\n", str);
-	return ;
+	texture->player_x = x + 1;
+	texture->player_y = y + 1;
+	texture->player_dir = pos;
 }
