@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/22 20:28:19 by syee              #+#    #+#             */
-/*   Updated: 2026/11/30 21:03:49 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/01 16:58:05 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,8 @@ void	read_file_map(int *flag, char *str, t_texture *texture)
 		is_not_blank(&map_flag, flag, str, texture);
 }
 
-void	is_not_blank(t_map_flag *map_flag, int *flag, char *str, t_texture *texture)
+void	is_not_blank(t_map_flag *map_flag, int *flag,
+	char *str, t_texture *texture)
 {
 	if (*map_flag == AFTER_MAP_CHECKING)
 	{

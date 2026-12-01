@@ -6,29 +6,34 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/26 17:32:03 by syee              #+#    #+#             */
-/*   Updated: 2026/11/29 20:48:03 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/01 16:57:29 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3D.h"
 
-void	dup_map(char ori_map[MAP_SIZE][MAP_SIZE],
+bool	dup_map(char ori_map[MAP_SIZE][MAP_SIZE],
 	char (*map_copy)[MAP_SIZE][MAP_SIZE])
 {
-	int	row;
-	int	col;
+	int		row;
+	int		col;
+	bool	flag;
 
 	row = 0;
+	flag = false;
 	while (row < MAP_SIZE)
 	{
 		col = 0;
 		while (col < MAP_SIZE)
 		{
+			if ((ori_map)[row][col] != '\0' && (ori_map)[row][col] != '\n')
+				flag = true;
 			(*map_copy)[row][col] = ori_map[row][col];
 			col++;
 		}
 		row++;
 	}
+	return (flag);
 }
 
 /**

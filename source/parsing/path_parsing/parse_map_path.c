@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 22:03:35 by syee              #+#    #+#             */
-/*   Updated: 2026/11/30 16:44:26 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/01 16:11:59 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,9 +89,10 @@ int	validate_map(char (*ori_map)[MAP_SIZE][MAP_SIZE], t_texture *texture)
 {
 	char	map_copy[MAP_SIZE][MAP_SIZE];
 
+	if (!dup_map(*ori_map, &map_copy))
+		return (ft_printf("Error : Empty map\n"), 1);
 	if (texture->player_x == 0 || texture->player_y == 0)
 		return (ft_printf("Error : Player position not included\n"), 1);
-	dup_map(*ori_map, &map_copy);
 	flood_outside_map(0, 0, &map_copy);
 	if (flood_inside_map(texture->player_y, texture->player_x, &map_copy) == 1)
 		return (ft_printf("Error : walls of map are not closed\n"), 1);
