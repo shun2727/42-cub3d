@@ -39,13 +39,13 @@ static int	can_move_to(t_render *r, double x, double y)
 	return (1);
 }
 
-int	move_forward(t_render *r)
+int	move_forward(t_render *r, double distance)
 {
 	double	new_x;
 	double	new_y;
 
-	new_x = r->player.x + r->player.dir_x * 0.1;
-	new_y = r->player.y + r->player.dir_y * 0.1;
+	new_x = r->player.x + r->player.dir_x * distance;
+	new_y = r->player.y + r->player.dir_y * distance;
 	if (can_move_to(r, new_x, r->player.y))
 		r->player.x = new_x;
 	if (can_move_to(r, r->player.x, new_y))
@@ -53,13 +53,13 @@ int	move_forward(t_render *r)
 	return (0);
 }
 
-int	move_backward(t_render *r)
+int	move_backward(t_render *r, double distance)
 {
 	double	new_x;
 	double	new_y;
 
-	new_x = r->player.x - r->player.dir_x * 0.1;
-	new_y = r->player.y - r->player.dir_y * 0.1;
+	new_x = r->player.x - r->player.dir_x * distance;
+	new_y = r->player.y - r->player.dir_y * distance;
 	if (can_move_to(r, new_x, r->player.y))
 		r->player.x = new_x;
 	if (can_move_to(r, r->player.x, new_y))
@@ -67,13 +67,13 @@ int	move_backward(t_render *r)
 	return (0);
 }
 
-int	move_left(t_render *r)
+int	move_left(t_render *r, double distance)
 {
 	double	new_x;
 	double	new_y;
 
-	new_x = r->player.x - r->player.plane_x * 0.1;
-	new_y = r->player.y - r->player.plane_y * 0.1;
+	new_x = r->player.x - r->player.plane_x * distance;
+	new_y = r->player.y - r->player.plane_y * distance;
 	if (can_move_to(r, new_x, r->player.y))
 		r->player.x = new_x;
 	if (can_move_to(r, r->player.x, new_y))
@@ -81,13 +81,13 @@ int	move_left(t_render *r)
 	return (0);
 }
 
-int	move_right(t_render *r)
+int	move_right(t_render *r, double distance)
 {
 	double	new_x;
 	double	new_y;
 
-	new_x = r->player.x + r->player.plane_x * 0.1;
-	new_y = r->player.y + r->player.plane_y * 0.1;
+	new_x = r->player.x + r->player.plane_x * distance;
+	new_y = r->player.y + r->player.plane_y * distance;
 	if (can_move_to(r, new_x, r->player.y))
 		r->player.x = new_x;
 	if (can_move_to(r, r->player.x, new_y))
@@ -152,8 +152,8 @@ int	rotate_by(t_render *r, double angle)
 void	adjust_pitch(t_render *r, double amount)
 {
 	r->player.pitch += amount;
-	if (r->player.pitch > WIN_HEIGHT / 4)
-		r->player.pitch = WIN_HEIGHT / 4;
-	if (r->player.pitch < -WIN_HEIGHT / 4)
-		r->player.pitch = -WIN_HEIGHT / 4;
+	if (r->player.pitch > r->height / 4)
+		r->player.pitch = r->height / 4;
+	if (r->player.pitch < -r->height / 4)
+		r->player.pitch = -r->height / 4;
 }

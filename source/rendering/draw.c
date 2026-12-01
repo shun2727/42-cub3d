@@ -12,42 +12,66 @@
 
 #include "render.h"
 
+void	render_background(t_render *r)
+{
+	int	x;
+	int	y;
+	int	horizon;
+	int	ceiling_color;
+	int	floor_color;
+
+	ceiling_color = rgb_to_int(r->texture.ceiling);
+	floor_color = rgb_to_int(r->texture.floor);
+	horizon = r->height / 2 + (int)r->player.pitch;
+	y = 0;
+	while (y < r->height)
+	{
+		x = 0;
+		while (x < r->width)
+		{
+			if (y < horizon)
+				put_pixel(r, x, y, ceiling_color);
+			else
+				put_pixel(r, x, y, floor_color);
+			x++;
+		}
+		y++;
+	}
+}
+
 void	draw_wall_column(t_render *r, int x)
 {
 	int	y;
 	int	texture_x;
 	int	texture_y;
 	int	line_height;
+	int	fallback_color;
 	t_img	*texture;
 
-	y = 0;
-	while (y < r->ray.draw_start)
-	{
-		put_pixel(r, x, y, rgb_to_int(r->texture.ceiling));
-		y++;
-	}
+	y = r->ray.draw_start;
+	texture = &r->wall[r->ray.wall_texture];
+	line_height = r->ray.projected_height;
+	fallback_color = 0;
+	if (!texture->ptr)
+		fallback_color = wall_color(r);
 	while (y <= r->ray.draw_end)
 	{
-		texture = &r->wall[r->ray.wall_texture];
 		if (texture->ptr)
 		{
 			texture_x = (int)(r->ray.wall_x * texture->width);
 			if ((r->ray.wall_hit == 'x' && r->ray.dir_x < 0)
 				|| (r->ray.wall_hit == 'y' && r->ray.dir_y > 0))
 				texture_x = texture->width - texture_x - 1;
-			line_height = r->ray.draw_end - r->ray.draw_start + 1;
-			texture_y = (y - r->ray.draw_start)
+			/* Clipped bounds stretched the whole texture over the visible slice. */
+			texture_y = (y - r->ray.projected_start)
 				* texture->height / line_height;
+			if (texture_y >= texture->height)
+				texture_y = texture->height - 1;
 			put_pixel(r, x, y, texture_pixel(texture,
 					texture_x, texture_y));
 		}
 		else
-			put_pixel(r, x, y, wall_color(r));
-		y++;
-	}
-	while (y < WIN_HEIGHT)
-	{
-		put_pixel(r, x, y, rgb_to_int(r->texture.floor));
+			put_pixel(r, x, y, fallback_color);
 		y++;
 	}
 }

@@ -12,7 +12,11 @@
 
 #include "render.h"
 
-#include <sys/time.h>
+#include <time.h>
+
+#define MOVE_SPEED 4.8
+#define TURN_SPEED 3.144
+#define MAX_FRAME_DELTA 0.05
 
 static void	set_key_state(int keycode, t_render *r, int pressed)
 {
@@ -45,35 +49,42 @@ int	key_release_hook(int keycode, t_render *r)
 
 int	update_held_keys(t_render *r)
 {
-	static struct timeval	last_update;
+	static struct timespec	last_update;
 	static int				initialized;
-	struct timeval			now;
-	long					elapsed;
+	struct timespec			now;
+	double					delta_time;
+	double					distance;
+	double					turn;
 
-	gettimeofday(&now, NULL);
+	if (clock_gettime(CLOCK_MONOTONIC, &now) != 0)
+		return (perror("clock_gettime"), 1);
 	if (!initialized)
 	{
 		last_update = now;
 		initialized = 1;
 		return (0);
 	}
-	elapsed = (now.tv_sec - last_update.tv_sec) * 1000000L
-		+ now.tv_usec - last_update.tv_usec;
-	if (elapsed < 40000)
-		return (0);
+	delta_time = now.tv_sec - last_update.tv_sec
+		+ (now.tv_nsec - last_update.tv_nsec) / 1000000000.0;
 	last_update = now;
+	if (delta_time <= 0.0)
+		return (0);
+	if (delta_time > MAX_FRAME_DELTA)
+		delta_time = MAX_FRAME_DELTA;
+	distance = MOVE_SPEED * delta_time;
+	turn = TURN_SPEED * delta_time;
 	if (r->controls.forward)
-		move_forward(r);
+		move_forward(r, distance);
 	if (r->controls.backward)
-		move_backward(r);
+		move_backward(r, distance);
 	if (r->controls.left)
-		move_left(r);
+		move_left(r, distance);
 	if (r->controls.right)
-		move_right(r);
+		move_right(r, distance);
 	if (r->controls.turn_left)
-		rotate_by(r, -0.1);
+		rotate_by(r, -turn);
 	if (r->controls.turn_right)
-		rotate_by(r, 0.1);
+		rotate_by(r, turn);
 	return (0);
 }
 

@@ -137,6 +137,8 @@ typedef struct s_ray
 	double dir_y;
 	int draw_start;
 	int draw_end;
+	int projected_start;
+	int projected_height;
 	int texture_x;
 	int texture_y;
 	int wall_texture;
@@ -155,6 +157,8 @@ typedef struct s_render
 	t_player	player;
 	t_controls	controls;
 	t_ray		ray;
+	int			width;
+	int			height;
 	t_window	win; // finished with init
 	t_img		img; // finished with init
 	t_img		wall[4];
@@ -206,10 +210,11 @@ int		is_walkable(t_render *r, double x, double y);
 int		rgb_to_int(int rgb[3]);
 int		wall_color(t_render *r);
 int		texture_pixel(t_img *texture, int x, int y);
-int		move_forward(t_render *r);
-int		move_backward(t_render *r);
-int		move_left(t_render *r);
-int		move_right(t_render *r);
+void	render_background(t_render *r);
+int		move_forward(t_render *r, double distance);
+int		move_backward(t_render *r, double distance);
+int		move_left(t_render *r, double distance);
+int		move_right(t_render *r, double distance);
 int		rotate_left(t_render *r);
 int		rotate_right(t_render *r);
 int		rotate_by(t_render *r, double angle);

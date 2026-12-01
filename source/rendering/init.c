@@ -21,11 +21,23 @@ void	init_renderer_side(t_render *r, t_texture *t, char *title)
 	int		i;
 	int		width;
 	int		height;
+	int		screen_width;
+	int		screen_height;
 
 	r->texture = *t;
 	r->win.mlx = mlx_init();
-	r->win.mlx_win = mlx_new_window(r->win.mlx, WIN_WIDTH, WIN_HEIGHT, title);
-	r->img.ptr = mlx_new_image(r->win.mlx, WIN_WIDTH, WIN_HEIGHT);
+	r->width = WIN_WIDTH;
+	r->height = WIN_HEIGHT;
+	screen_width = 0;
+	screen_height = 0;
+	mlx_get_screen_size(r->win.mlx, &screen_width, &screen_height);
+	if (screen_width > 0 && screen_height > 0)
+	{
+		r->width = screen_width * 80 / 100;
+		r->height = screen_height * 85 / 100;
+	}
+	r->win.mlx_win = mlx_new_window(r->win.mlx, r->width, r->height, title);
+	r->img.ptr = mlx_new_image(r->win.mlx, r->width, r->height);
 	r->img.addrs = mlx_get_data_addr(r->img.ptr,
 			&r->img.bits_per_pixel, &r->img.line_len, &r->img.endian);
 	i = 0;

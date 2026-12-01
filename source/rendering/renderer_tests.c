@@ -22,6 +22,8 @@ static void	check(int condition, const char *name)
 static void	reset_render(t_render *r)
 {
 	memset(r, 0, sizeof(*r));
+	r->width = WIN_WIDTH;
+	r->height = WIN_HEIGHT;
 	r->texture.ceiling[0] = 100;
 	r->texture.ceiling[1] = 100;
 	r->texture.ceiling[2] = 150;
@@ -69,6 +71,59 @@ static void	test_ray_setup(void)
 	init_ray(&r, WIN_WIDTH - 1);
 	check(r.ray.dir_x > 0.5 && r.ray.dir_y < -0.9,
 		"right screen column creates a ray right of center");
+}
+
+static void	test_runtime_pixel_bounds(void)
+{
+	t_render	r;
+	char		*image;
+
+	reset_render(&r);
+	r.width = WIN_WIDTH + 1;
+	r.height = WIN_HEIGHT + 1;
+	image = calloc(r.width * r.height, 4);
+	if (!image)
+	{
+		check(0, "pixel bounds use runtime window dimensions");
+		return ;
+	}
+	r.img.addrs = image;
+	r.img.width = r.width;
+	r.img.height = r.height;
+	r.img.bits_per_pixel = 32;
+	r.img.line_len = r.width * 4;
+	put_pixel(&r, r.width - 1, r.height - 1, 0x123456);
+	check(texture_pixel(&r.img, r.width - 1, r.height - 1) == 0x123456,
+		"pixel bounds use runtime window dimensions");
+	free(image);
+}
+
+static void	test_background_fill(void)
+{
+	t_render	r;
+	char		*image;
+
+	reset_render(&r);
+	r.width = 2;
+	r.height = 4;
+	image = calloc(r.width * r.height, 4);
+	if (!image)
+	{
+		check(0, "background fills ceiling and floor with converted colors");
+		return ;
+	}
+	r.img.addrs = image;
+	r.img.width = r.width;
+	r.img.height = r.height;
+	r.img.bits_per_pixel = 32;
+	r.img.line_len = r.width * 4;
+	render_background(&r);
+	check(texture_pixel(&r.img, 0, 0) == 0x646496
+		&& texture_pixel(&r.img, 1, 1) == 0x646496
+		&& texture_pixel(&r.img, 0, 2) == 0x323232
+		&& texture_pixel(&r.img, 1, 3) == 0x323232,
+		"background fills ceiling and floor with converted colors");
+	free(image);
 }
 
 static void	test_dda_and_wall_height(void)
@@ -147,6 +202,8 @@ static int	drawn_wall_pixel(t_render *r, char wall_hit, double dir_x,
 	int		color;
 
 	memset(r, 0, sizeof(*r));
+	r->width = WIN_WIDTH;
+	r->height = WIN_HEIGHT;
 	memset(texture_data, 0, sizeof(texture_data));
 	image = calloc(WIN_WIDTH * WIN_HEIGHT, 4);
 	if (!image)
@@ -169,6 +226,8 @@ static int	drawn_wall_pixel(t_render *r, char wall_hit, double dir_x,
 	r->ray.wall_texture = wall_texture;
 	r->ray.draw_start = 0;
 	r->ray.draw_end = 0;
+	r->ray.projected_start = 0;
+	r->ray.projected_height = 1;
 	r->wall[wall_texture].ptr = texture_data;
 	r->wall[wall_texture].addrs = texture_data;
 	r->wall[wall_texture].width = 4;
@@ -179,6 +238,61 @@ static int	drawn_wall_pixel(t_render *r, char wall_hit, double dir_x,
 	color = texture_pixel(&r->img, 0, 0);
 	free(image);
 	return (color);
+}
+
+static int	drawn_clipped_wall_pixel(t_render *r, int screen_y)
+{
+	char	*image;
+	char	texture_data[16];
+	int		i;
+	int		color;
+
+	memset(r, 0, sizeof(*r));
+	r->width = WIN_WIDTH;
+	r->height = WIN_HEIGHT;
+	memset(texture_data, 0, sizeof(texture_data));
+	image = calloc(WIN_WIDTH * WIN_HEIGHT, 4);
+	if (!image)
+		return (-1);
+	i = 0;
+	while (i < 4)
+	{
+		texture_data[i * 4] = i + 1;
+		i++;
+	}
+	r->img.addrs = image;
+	r->img.width = WIN_WIDTH;
+	r->img.height = WIN_HEIGHT;
+	r->img.bits_per_pixel = 32;
+	r->img.line_len = WIN_WIDTH * 4;
+	r->ray.wall_hit = 'y';
+	r->ray.dir_y = -1.0;
+	r->ray.wall_x = 0.25;
+	r->ray.wall_texture = SO;
+	r->ray.draw_start = 0;
+	r->ray.draw_end = WIN_HEIGHT - 1;
+	r->ray.projected_start = -300;
+	r->ray.projected_height = 1200;
+	r->wall[SO].ptr = texture_data;
+	r->wall[SO].addrs = texture_data;
+	r->wall[SO].width = 1;
+	r->wall[SO].height = 4;
+	r->wall[SO].bits_per_pixel = 32;
+	r->wall[SO].line_len = 4;
+	draw_wall_column(r, 0);
+	color = texture_pixel(&r->img, 0, screen_y);
+	free(image);
+	return (color);
+}
+
+static void	test_clipped_wall_texture_coordinates(void)
+{
+	t_render	r;
+
+	check(drawn_clipped_wall_pixel(&r, 0) == 2,
+		"close clipped wall samples texture at its projected top offset");
+	check(drawn_clipped_wall_pixel(&r, WIN_HEIGHT / 2) == 3,
+		"close clipped wall keeps texture scale through screen center");
 }
 
 static void	test_wall_texture_orientation(void)
@@ -218,7 +332,7 @@ static void	test_movement_and_rotation(void)
 	check(is_walkable(&r, 2.5, 2.5),
 		"floor coordinates are walkable");
 
-	move_forward(&r);
+	move_forward(&r, 0.1);
 	check(r.player.y == 1.5,
 		"forward movement is blocked when a radius crosses a wall");
 
@@ -246,8 +360,11 @@ int	main(void)
 {
 	test_colors();
 	test_ray_setup();
+	test_runtime_pixel_bounds();
+	test_background_fill();
 	test_dda_and_wall_height();
 	test_no_fisheye_on_flat_wall();
+	test_clipped_wall_texture_coordinates();
 	test_wall_texture_orientation();
 	test_movement_and_rotation();
 	if (g_failures)

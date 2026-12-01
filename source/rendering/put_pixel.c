@@ -17,7 +17,7 @@ void	put_pixel(t_render *r, int x, int y, int color)
 	int		i;
 	int		bytes;
 
-	if (x >= 0 && x < WIN_WIDTH && y >= 0 && y < WIN_HEIGHT)
+	if (x >= 0 && x < r->width && y >= 0 && y < r->height)
 	{
 		i = x * r->img.bits_per_pixel / 8 + y * r->img.line_len;
 		bytes = r->img.bits_per_pixel / 8;

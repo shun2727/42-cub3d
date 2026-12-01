@@ -14,7 +14,7 @@
 
 void	init_ray(t_render *r, int x)
 {
-	r->ray.camera_x = 2.0 * x / WIN_WIDTH - 1.0;
+	r->ray.camera_x = 2.0 * x / r->width - 1.0;
 	r->ray.dir_x = r->player.dir_x
 		+ r->player.plane_x * r->ray.camera_x;
 	r->ray.dir_y = r->player.dir_y
@@ -96,15 +96,20 @@ void	calculate_wall_distance(t_render *r)
 				+ (1 - r->ray.step_y) / 2.0) / r->ray.dir_y;
 	if (r->ray.perp_wall_dist <= 0)
 		r->ray.perp_wall_dist = 0.0001;
-	line_height = (int)(WIN_HEIGHT / r->ray.perp_wall_dist);
-	r->ray.draw_start = -line_height / 2 + WIN_HEIGHT / 2
+	line_height = (int)(r->height / r->ray.perp_wall_dist);
+	if (line_height < 1)
+		line_height = 1;
+	/* Keep the full projection; draw_start and draw_end are screen-clipped. */
+	r->ray.projected_height = line_height;
+	r->ray.projected_start = -line_height / 2 + r->height / 2
 		+ (int)r->player.pitch;
+	r->ray.draw_start = r->ray.projected_start;
 	if (r->ray.draw_start < 0)
 		r->ray.draw_start = 0;
-	r->ray.draw_end = line_height / 2 + WIN_HEIGHT / 2
+	r->ray.draw_end = line_height / 2 + r->height / 2
 		+ (int)r->player.pitch;
-	if (r->ray.draw_end >= WIN_HEIGHT)
-		r->ray.draw_end = WIN_HEIGHT - 1;
+	if (r->ray.draw_end >= r->height)
+		r->ray.draw_end = r->height - 1;
 	if (r->ray.wall_hit == 'x')
 		r->ray.wall_x = r->player.y
 			+ r->ray.perp_wall_dist * r->ray.dir_y;

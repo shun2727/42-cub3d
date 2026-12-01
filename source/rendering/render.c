@@ -16,8 +16,9 @@ void	render_frame(t_render *r)
 {
 	int	x;
 
+	render_background(r);
 	x = 0;
-	while (x < WIN_WIDTH)
+	while (x < r->width)
 	{
 		init_ray(r, x);
 		perform_dda(r);
