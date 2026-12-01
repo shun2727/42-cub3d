@@ -21,7 +21,7 @@ SRC =	test.c \
 OBJS = $(SRC:%.c=%.o)
 TEST_NAME = renderer_tests
 TEST_SRC = renderer_tests.c
-TEST_COMPONENTS = shoot_rays.c movement.c colors.c put_pixel.c
+TEST_COMPONENTS = shoot_rays.c movement.c colors.c put_pixel.c draw.c
 
 all: $(NAME)
 

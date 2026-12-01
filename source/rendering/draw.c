@@ -32,6 +32,9 @@ void	draw_wall_column(t_render *r, int x)
 		if (texture->ptr)
 		{
 			texture_x = (int)(r->ray.wall_x * texture->width);
+			if ((r->ray.wall_hit == 'x' && r->ray.dir_x < 0)
+				|| (r->ray.wall_hit == 'y' && r->ray.dir_y > 0))
+				texture_x = texture->width - texture_x - 1;
 			line_height = r->ray.draw_end - r->ray.draw_start + 1;
 			texture_y = (y - r->ray.draw_start)
 				* texture->height / line_height;
