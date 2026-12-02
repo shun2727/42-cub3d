@@ -79,9 +79,7 @@ typedef struct s_player
     double x;
     double y;
     double pitch;
-    int mouse_x;
-    int mouse_y;
-    int mouse_warped;
+    int mouse_locked;
 
     double dir_x;
     double dir_y;
@@ -205,6 +203,7 @@ void	draw_wall_column(t_render *r, int x);
 int		close_window(t_render *r);
 int		key_hook(int keycode, t_render *r);
 int		key_release_hook(int keycode, t_render *r);
+int		mouse_button_hook(int button, int x, int y, t_render *r);
 int		update_held_keys(t_render *r);
 int		is_walkable(t_render *r, double x, double y);
 int		rgb_to_int(int rgb[3]);

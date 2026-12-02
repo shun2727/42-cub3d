@@ -68,8 +68,9 @@ int	render(t_texture *t)
 	mlx_hook(r.win.mlx_win, KeyPress, KeyPressMask, key_hook, &r);
 	mlx_hook(r.win.mlx_win, KeyRelease, KeyReleaseMask, key_release_hook, &r);
 	mlx_hook(r.win.mlx_win, CLOSE, 1L << 1, close_window, &r);
-	mlx_mouse_hide(r.win.mlx, r.win.mlx_win);
 	mlx_hook(r.win.mlx_win, MotionNotify, PointerMotionMask, mouse_hook, &r);
+	mlx_hook(r.win.mlx_win, ButtonPress, ButtonPressMask,
+		mouse_button_hook, &r);
 	mlx_loop(r.win.mlx);
 	destroy_renderer(&r);
 	return (0);

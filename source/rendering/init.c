@@ -65,9 +65,7 @@ void	init_renderer_side(t_render *r, t_texture *t, char *title)
 	r->player.x = t->player_x + 0.5;
 	r->player.y = t->player_y + 0.5;
 	r->player.pitch = 0;
-	r->player.mouse_x = -1;
-	r->player.mouse_y = -1;
-	r->player.mouse_warped = 0;
+	r->player.mouse_locked = 0;
 	r->controls.forward = 0;
 	r->controls.backward = 0;
 	r->controls.left = 0;
