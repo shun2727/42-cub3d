@@ -6,10 +6,10 @@ t_texture data1 = {
     .ceiling = {100, 100, 150},
 
     .wall_textures = {
-        "../../tester_files/N.xpm",
-        "../../tester_files/S.xpm",
-        "../../tester_files/E.xpm",
-        "../../tester_files/W.xpm"
+        "../../tester_files_for_parsing/N.xpm",
+        "../../tester_files_for_parsing/S.xpm",
+        "../../tester_files_for_parsing/E.xpm",
+        "../../tester_files_for_parsing/W.xpm"
     },
 
     .map = {
@@ -29,10 +29,10 @@ t_texture data2 = {
     .ceiling = {100, 100, 150},
 
     .wall_textures = {
-        "../../tester_files/N.xpm",
-        "../../tester_files/S.xpm",
-        "../../tester_files/E.xpm",
-        "../../tester_files/W.xpm"
+        "../../tester_files_for_parsing/N.xpm",
+        "../../tester_files_for_parsing/S.xpm",
+        "../../tester_files_for_parsing/E.xpm",
+        "../../tester_files_for_parsing/W.xpm"
     },
 
     .map = {
