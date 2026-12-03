@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/06 19:00:13 by syee              #+#    #+#             */
-/*   Updated: 2026/12/03 19:53:43 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/03 21:18:32 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,8 @@ int main(int argc, char **argv)
 	// 	.player_y = 2
 	// };
 	
-	render(&texture);
 	
+	render(&texture);
+	free_texture(&texture);
 	return (0);
 }

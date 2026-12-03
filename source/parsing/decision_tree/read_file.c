@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 19:27:24 by syee              #+#    #+#             */
-/*   Updated: 2026/12/03 20:09:37 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/03 21:19:01 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,9 +60,6 @@ int	flag_check(int *flag, t_texture *texture)
 		return (free_texture(texture), -1);
 	}
 	else if (*flag == FULFILLED_FILE)
-	{
 		printf("Running cub3D.... \n");
-		free_texture(texture);
-	}
 	return (0);
 }
