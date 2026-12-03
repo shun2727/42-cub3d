@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3D.h"
+#include "parsing.h"
 
 bool	is_inside(int row, int col, char map[MAP_SIZE][MAP_SIZE])
 {

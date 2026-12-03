@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3D.h"
+#include "parsing.h"
 
 void	mod_flag_fulfilled(int *flag, char *str, t_fulfilled_flag fulfil_enum)
 {

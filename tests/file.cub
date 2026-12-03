@@ -1,0 +1,14 @@
+
+NO ./tests/N.xpm
+SO ./tests/S.xpm
+WE ./tests/W.xpm
+EA ./tests/E.xpm
+
+F 50,50,50
+C 100,100,150
+
+111111
+100001
+100E01
+100001
+111111

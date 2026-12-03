@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: selow <selow@student.42kl.edu.my>          +#+  +:+       +#+        */
+/*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/01 18:15:03 by selow             #+#    #+#             */
-/*   Updated: 2026/10/01 18:15:04 by selow            ###   ########.fr       */
+/*   Updated: 2026/12/03 19:27:57 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "render.h"
+#include "cub3D.h"
 
 // initialising everything
 void	init_renderer_side(t_render *r, t_texture *t, char *title)
@@ -72,7 +73,7 @@ void	init_renderer_side(t_render *r, t_texture *t, char *title)
 	r->controls.right = 0;
 	r->controls.turn_left = 0;
 	r->controls.turn_right = 0;
-	direction = t->dir;
+	direction = t->player_dir;
 	if (direction != 'N' && direction != 'S'
 		&& direction != 'E' && direction != 'W')
 	{

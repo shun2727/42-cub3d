@@ -6,21 +6,20 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/01 18:09:34 by selow             #+#    #+#             */
-/*   Updated: 2026/12/01 18:13:38 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/03 19:37:45 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #ifndef RENDER_H
 # define RENDER_H
 
-# define MAP_SIZE 100
+#include "cub3D.h"
+
 # define WIN_WIDTH 600
 # define WIN_HEIGHT 600
 # define ESC_KEY		0xff1b
 # define CLOSE			17
 # define GRID_CELL_SIZE 64
-
 
 # include <stdio.h>
 # include <fcntl.h>
@@ -34,12 +33,8 @@
 # define FOV (PI/3)
 # define cell_size 64 // the map's grid cells sizes (64 * 64 pixels)
 
-/*
-To tell shunqi
--> Should have a definition/variable of WIN_WIDTH and WIN_HEIGHT so that we can change it
--> Im probably the one initialising the window, as I will need to handle the img ptrs etc
--> Getting the textures, or just discuss on what textures we will be using
 
+/*
 BONUS THAT WILL BE IMPLEMENTED:
 Bonus list:
 • Wall collisions.
@@ -51,28 +46,7 @@ Bonus list:
 
 # include <mlx.h>
 
-typedef enum e_texture_enum
-{
-	NO = 0,
-	SO = 1,
-	EA = 2,
-	WE = 3,
-	F = 4,
-	C = 5
-}	t_texture_enum;
 
-typedef struct s_texture
-{
-	int		floor[3]; // the 3 is referring to their RGB values
-	int		ceiling[3];
-	char	*wall_textures[4];
-	char	*floor_ceiling[2];
-	char	map[MAP_SIZE][MAP_SIZE + 1];
-	int		player_x;
-	int		player_y;
-
-	char	dir; //NSEW
-}	t_texture;
 
 typedef struct s_player
 {

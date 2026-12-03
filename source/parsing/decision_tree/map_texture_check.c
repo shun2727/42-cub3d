@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3D.h"
+#include "parsing.h"
 
 /*
 	if (!ft_strchr(str, '\n')) prevents from passing in the last line with null

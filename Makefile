@@ -21,14 +21,19 @@ source/parsing/texture_parsing/parse_map_texture.c \
 source/parsing/path_parsing/validate_map_path.c \
 source/parsing/path_parsing/map_flood.c \
 source/parsing/clean_up/clean_up_and_debug.c \
+source/rendering/colors.c \
+source/rendering/draw.c \
+source/rendering/hooks.c \
 source/rendering/init.c \
+source/rendering/movement.c \
 source/rendering/put_pixel.c \
-source/rendering/render.c 
+source/rendering/render.c \
+source/rendering/shoot_rays.c
 
 
 OBJ_DIR = build
 OBJ = $(patsubst source/%.c,$(OBJ_DIR)/%.o,$(SRC))
-HEADERS = includes/cub3D.h includes/render.h
+HEADERS = includes/cub3D.h includes/parsing.h includes/render.h
 
 NAME = cub3D
 

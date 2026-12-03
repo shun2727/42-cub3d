@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3D.h"
+#include "parsing.h"
 
 bool	dup_map(char ori_map[MAP_SIZE][MAP_SIZE],
 	char (*map_copy)[MAP_SIZE][MAP_SIZE])
