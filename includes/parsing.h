@@ -14,6 +14,12 @@
 #define PARSING_H
 
 #include "cub3D.h"
+#include "libft.h"
+#include "ft_printf.h"
+#include "get_next_line.h"
+#include <stdbool.h>
+#include <stdio.h>
+#include <fcntl.h>
 
 //helper_functions
 int 	chr_count(char needle, char *haystack);

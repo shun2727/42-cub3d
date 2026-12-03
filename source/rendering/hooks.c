@@ -12,6 +12,7 @@
 
 #include "render.h"
 
+#include <stdio.h>
 #include <time.h>
 
 #define MOVE_SPEED 4.8

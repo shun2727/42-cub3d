@@ -6,28 +6,24 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/01 18:09:34 by selow             #+#    #+#             */
-/*   Updated: 2026/12/03 19:37:45 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/03 20:07:08 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef RENDER_H
 # define RENDER_H
 
-#include "cub3D.h"
+# include "cub3D.h"
+# include <X11/X.h>
+# include <X11/keysym.h>
+# include <math.h>
+# include <mlx.h>
 
 # define WIN_WIDTH 600
 # define WIN_HEIGHT 600
 # define ESC_KEY		0xff1b
 # define CLOSE			17
 # define GRID_CELL_SIZE 64
-
-# include <stdio.h>
-# include <fcntl.h>
-# include <X11/X.h>
-# include <X11/keysym.h>
-# include <math.h>
-# include <stdlib.h>
-# include "libft.h"
 
 # define PI 3.1415926535 // first 30
 # define FOV (PI/3)
@@ -43,10 +39,6 @@ Bonus list:
 • Doors which can open and close. // up to you
 
 */
-
-# include <mlx.h>
-
-
 
 typedef struct s_player
 {
@@ -165,25 +157,39 @@ typedef struct s_vars
 }	t_vars;
 */
 
+// render.c
 int		render(t_texture *t);
 
-void	put_pixel(t_render *r, int x, int y, int color);
-
+// init.c
 void	init_renderer_side(t_render *r, t_texture *t, char *title);
+
+// shoot_rays.c
 void	init_ray(t_render *r, int x);
 void	perform_dda(t_render *r);
 void	calculate_wall_distance(t_render *r);
+
+// draw.c
 void	draw_wall_column(t_render *r, int x);
+void	render_background(t_render *r);
+
+// put_pixel.c
+void	put_pixel(t_render *r, int x, int y, int color);
+
+// colors.c
+int		rgb_to_int(int rgb[3]);
+int		wall_color(t_render *r);
+int		texture_pixel(t_img *texture, int x, int y);
+
+// hooks.c
 int		close_window(t_render *r);
 int		key_hook(int keycode, t_render *r);
 int		key_release_hook(int keycode, t_render *r);
 int		mouse_button_hook(int button, int x, int y, t_render *r);
 int		update_held_keys(t_render *r);
+int		mouse_hook(int x, int y, t_render *r);
+
+// movement.c
 int		is_walkable(t_render *r, double x, double y);
-int		rgb_to_int(int rgb[3]);
-int		wall_color(t_render *r);
-int		texture_pixel(t_img *texture, int x, int y);
-void	render_background(t_render *r);
 int		move_forward(t_render *r, double distance);
 int		move_backward(t_render *r, double distance);
 int		move_left(t_render *r, double distance);
@@ -192,7 +198,6 @@ int		rotate_left(t_render *r);
 int		rotate_right(t_render *r);
 int		rotate_by(t_render *r, double angle);
 void	adjust_pitch(t_render *r, double amount);
-int		mouse_hook(int x, int y, t_render *r);
 
 #endif
 

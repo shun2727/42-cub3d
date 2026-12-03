@@ -3,13 +3,7 @@
 
 #define MAP_SIZE 102
 
-#include "libft.h"
-#include "ft_printf.h"
-#include "get_next_line.h"
 #include <stdlib.h>
-#include <stdbool.h>
-#include <stdio.h>//temp
-#include <fcntl.h>//for files 
 
 //only .xpm files are allowed but not sure what size to use
 typedef enum e_texture_enum
