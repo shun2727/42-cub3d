@@ -1,4 +1,4 @@
-CFLAGS = -g #-Wall -Werror -Wextra
+CFLAGS = -g -O3 -Wall -Werror -Wextra
 CC = gcc
 LIB = -lXext -lX11 -lm -lbsd
 

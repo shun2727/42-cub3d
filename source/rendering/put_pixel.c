@@ -12,14 +12,23 @@
 
 #include "render.h"
 
+#include <string.h>
+
 void	put_pixel(t_render *r, int x, int y, int color)
 {
 	int		i;
 	int		bytes;
+	unsigned int	pixel;
 
 	if (x >= 0 && x < r->width && y >= 0 && y < r->height)
 	{
 		i = x * r->img.bits_per_pixel / 8 + y * r->img.line_len;
+		if (r->img.bits_per_pixel == 32 && !r->img.endian)
+		{
+			pixel = (unsigned int)color;
+			memcpy(r->img.addrs + i, &pixel, sizeof(pixel));
+			return ;
+		}
 		bytes = r->img.bits_per_pixel / 8;
 		if (r->img.endian)
 		{
