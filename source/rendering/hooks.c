@@ -13,7 +13,7 @@
 #include "render.h"
 
 #include <stdio.h>
-#include <time.h>
+#include <sys/time.h>
 
 #define MOVE_SPEED 4.8
 #define TURN_SPEED 3.144
@@ -65,15 +65,15 @@ int	mouse_button_hook(int button, int x, int y, t_render *r)
 
 int	update_held_keys(t_render *r)
 {
-	static struct timespec	last_update;
+	static struct timeval	last_update;
 	static int				initialized;
-	struct timespec			now;
+	struct timeval			now;
 	double					delta_time;
 	double					distance;
 	double					turn;
 
-	if (clock_gettime(CLOCK_MONOTONIC, &now) != 0)
-		return (perror("clock_gettime"), 1);
+	if (gettimeofday(&now, NULL) != 0)
+		return (perror("gettimeofday"), 1);
 	if (!initialized)
 	{
 		last_update = now;
@@ -81,7 +81,7 @@ int	update_held_keys(t_render *r)
 		return (0);
 	}
 	delta_time = now.tv_sec - last_update.tv_sec
-		+ (now.tv_nsec - last_update.tv_nsec) / 1000000000.0;
+		+ (now.tv_usec - last_update.tv_usec) / 1000000.0;
 	last_update = now;
 	if (delta_time <= 0.0)
 		return (0);
