@@ -14,6 +14,11 @@
 # define RENDER_H
 
 # include "cub3D.h"
+#include "libft.h"
+
+#include <stdio.h>
+#include <sys/time.h>
+
 # include <X11/X.h>
 # include <X11/keysym.h>
 # include <math.h>
@@ -34,7 +39,6 @@
 BONUS THAT WILL BE IMPLEMENTED:
 Bonus list:
 • Wall collisions.
-• Animated sprites.
 • Rotate the point of view with the mouse.
 • Doors which can open and close. // up to you
 

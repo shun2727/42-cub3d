@@ -12,9 +12,6 @@
 
 #include "render.h"
 
-#include <stdio.h>
-#include <sys/time.h>
-
 #define MOVE_SPEED 4.8
 #define TURN_SPEED 3.144
 #define MAX_FRAME_DELTA 0.05

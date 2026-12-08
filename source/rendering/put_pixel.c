@@ -12,8 +12,6 @@
 
 #include "render.h"
 
-#include "libft.h"
-
 void	put_pixel(t_render *r, int x, int y, int color)
 {
 	int		i;

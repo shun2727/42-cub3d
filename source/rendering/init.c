@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "render.h"
-#include "cub3D.h"
 
 // initialising everything
 void	init_renderer_side(t_render *r, t_texture *t, char *title)
