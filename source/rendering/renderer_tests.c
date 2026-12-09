@@ -123,6 +123,11 @@ static void	test_background_fill(void)
 		&& texture_pixel(&r.img, 0, 2) == 0x323232
 		&& texture_pixel(&r.img, 1, 3) == 0x323232,
 		"background fills ceiling and floor with converted colors");
+	r.img.endian = 1;
+	render_background(&r);
+	check(texture_pixel(&r.img, 0, 0) == 0x646496
+		&& texture_pixel(&r.img, 1, 3) == 0x323232,
+		"background fill preserves colors in big-endian image buffers");
 	free(image);
 }
 

@@ -16,15 +16,16 @@ void	put_pixel(t_render *r, int x, int y, int color)
 {
 	int		i;
 	int		bytes;
-	unsigned int	pixel;
 
 	if (x >= 0 && x < r->width && y >= 0 && y < r->height)
 	{
 		i = x * r->img.bits_per_pixel / 8 + y * r->img.line_len;
 		if (r->img.bits_per_pixel == 32 && !r->img.endian)
 		{
-			pixel = (unsigned int)color;
-			ft_memcpy(r->img.addrs + i, &pixel, sizeof(pixel));
+			r->img.addrs[i] = color;
+			r->img.addrs[i + 1] = color >> 8;
+			r->img.addrs[i + 2] = color >> 16;
+			r->img.addrs[i + 3] = 0;
 			return ;
 		}
 		bytes = r->img.bits_per_pixel / 8;

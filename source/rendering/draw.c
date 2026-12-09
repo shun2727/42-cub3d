@@ -12,13 +12,51 @@
 
 #include "render.h"
 
+static void	fill_background_row(t_render *r, int y, int color)
+{
+	char	*row;
+	int		x;
+	int		i;
+
+	if (r->img.bits_per_pixel != 32)
+	{
+		x = 0;
+		while (x < r->width)
+		{
+			put_pixel(r, x, y, color);
+			x++;
+		}
+		return ;
+	}
+	row = r->img.addrs + y * r->img.line_len;
+	x = 0;
+	while (x < r->width)
+	{
+		i = x * 4;
+		if (r->img.endian)
+		{
+			row[i] = color >> 16;
+			row[i + 1] = color >> 8;
+			row[i + 2] = color;
+		}
+		else
+		{
+			row[i] = color;
+			row[i + 1] = color >> 8;
+			row[i + 2] = color >> 16;
+		}
+		row[i + 3] = 0;
+		x++;
+	}
+}
+
 void	render_background(t_render *r)
 {
-	int	x;
 	int	y;
 	int	horizon;
 	int	ceiling_color;
 	int	floor_color;
+	int	row_color;
 
 	ceiling_color = rgb_to_int(r->texture.ceiling);
 	floor_color = rgb_to_int(r->texture.floor);
@@ -26,15 +64,10 @@ void	render_background(t_render *r)
 	y = 0;
 	while (y < r->height)
 	{
-		x = 0;
-		while (x < r->width)
-		{
-			if (y < horizon)
-				put_pixel(r, x, y, ceiling_color);
-			else
-				put_pixel(r, x, y, floor_color);
-			x++;
-		}
+		row_color = ceiling_color;
+		if (y >= horizon)
+			row_color = floor_color;
+		fill_background_row(r, y, row_color);
 		y++;
 	}
 }

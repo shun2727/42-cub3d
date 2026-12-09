@@ -33,8 +33,8 @@ void	init_renderer_side(t_render *r, t_texture *t, char *title)
 	mlx_get_screen_size(r->win.mlx, &screen_width, &screen_height);
 	if (screen_width > 0 && screen_height > 0)
 	{
-		r->width = screen_width * 60 / 100;
-		r->height = screen_height * 60 / 100;
+		r->width = screen_width * 110 / 100;
+		r->height = screen_height * 110 / 100;
 	}
 	r->win.mlx_win = mlx_new_window(r->win.mlx, r->width, r->height, title);
 	r->img.ptr = mlx_new_image(r->win.mlx, r->width, r->height);
