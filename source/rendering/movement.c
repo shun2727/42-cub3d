@@ -39,113 +39,72 @@ static int	can_move_to(t_render *r, double x, double y)
 	return (1);
 }
 
-int	move_forward(t_render *r, double distance)
+static int	move_by_vector(t_render *r, double dir_x, double dir_y,
+		double distance)
 {
 	double	new_x;
 	double	new_y;
 
-	new_x = r->player.x + r->player.dir_x * distance;
-	new_y = r->player.y + r->player.dir_y * distance;
+	new_x = r->player.x + dir_x * distance;
+	new_y = r->player.y + dir_y * distance;
 	if (can_move_to(r, new_x, r->player.y))
 		r->player.x = new_x;
 	if (can_move_to(r, r->player.x, new_y))
 		r->player.y = new_y;
 	return (0);
+}
+
+int	move_forward(t_render *r, double distance)
+{
+	return (move_by_vector(r, r->player.dir_x, r->player.dir_y, distance));
 }
 
 int	move_backward(t_render *r, double distance)
 {
-	double	new_x;
-	double	new_y;
-
-	new_x = r->player.x - r->player.dir_x * distance;
-	new_y = r->player.y - r->player.dir_y * distance;
-	if (can_move_to(r, new_x, r->player.y))
-		r->player.x = new_x;
-	if (can_move_to(r, r->player.x, new_y))
-		r->player.y = new_y;
-	return (0);
+	return (move_by_vector(r, -r->player.dir_x, -r->player.dir_y, distance));
 }
 
 int	move_left(t_render *r, double distance)
 {
-	double	new_x;
-	double	new_y;
-
-	new_x = r->player.x - r->player.plane_x * distance;
-	new_y = r->player.y - r->player.plane_y * distance;
-	if (can_move_to(r, new_x, r->player.y))
-		r->player.x = new_x;
-	if (can_move_to(r, r->player.x, new_y))
-		r->player.y = new_y;
-	return (0);
+	return (move_by_vector(r, -r->player.plane_x, -r->player.plane_y,
+			distance));
 }
 
 int	move_right(t_render *r, double distance)
 {
-	double	new_x;
-	double	new_y;
-
-	new_x = r->player.x + r->player.plane_x * distance;
-	new_y = r->player.y + r->player.plane_y * distance;
-	if (can_move_to(r, new_x, r->player.y))
-		r->player.x = new_x;
-	if (can_move_to(r, r->player.x, new_y))
-		r->player.y = new_y;
-	return (0);
+	return (move_by_vector(r, r->player.plane_x, r->player.plane_y,
+			distance));
 }
 
 int	rotate_left(t_render *r)
 {
-	double	old_dir_x;
-	double	old_plane_x;
-
-	old_dir_x = r->player.dir_x;
-	old_plane_x = r->player.plane_x;
-	r->player.dir_x = r->player.dir_x * cos(-0.1)
-		- r->player.dir_y * sin(-0.1);
-	r->player.dir_y = old_dir_x * sin(-0.1)
-		+ r->player.dir_y * cos(-0.1);
-	r->player.plane_x = r->player.plane_x * cos(-0.1)
-		- r->player.plane_y * sin(-0.1);
-	r->player.plane_y = old_plane_x * sin(-0.1)
-		+ r->player.plane_y * cos(-0.1);
-	return (0);
+	return (rotate_by(r, -0.1));
 }
 
 int	rotate_right(t_render *r)
 {
-	double	old_dir_x;
-	double	old_plane_x;
-
-	old_dir_x = r->player.dir_x;
-	old_plane_x = r->player.plane_x;
-	r->player.dir_x = r->player.dir_x * cos(0.1)
-		- r->player.dir_y * sin(0.1);
-	r->player.dir_y = old_dir_x * sin(0.1)
-		+ r->player.dir_y * cos(0.1);
-	r->player.plane_x = r->player.plane_x * cos(0.1)
-		- r->player.plane_y * sin(0.1);
-	r->player.plane_y = old_plane_x * sin(0.1)
-		+ r->player.plane_y * cos(0.1);
-	return (0);
+	return (rotate_by(r, 0.1));
 }
 
 int	rotate_by(t_render *r, double angle)
 {
 	double	old_dir_x;
 	double	old_plane_x;
+	double	cos_angle;
+	double	sin_angle;
 
 	old_dir_x = r->player.dir_x;
 	old_plane_x = r->player.plane_x;
-	r->player.dir_x = r->player.dir_x * cos(angle)
-		- r->player.dir_y * sin(angle);
-	r->player.dir_y = old_dir_x * sin(angle)
-		+ r->player.dir_y * cos(angle);
-	r->player.plane_x = r->player.plane_x * cos(angle)
-		- r->player.plane_y * sin(angle);
-	r->player.plane_y = old_plane_x * sin(angle)
-		+ r->player.plane_y * cos(angle);
+	cos_angle = cos(angle);
+	sin_angle = sin(angle);
+	r->player.dir_x = r->player.dir_x * cos_angle
+		- r->player.dir_y * sin_angle;
+	r->player.dir_y = old_dir_x * sin_angle
+		+ r->player.dir_y * cos_angle;
+	r->player.plane_x = r->player.plane_x * cos_angle
+		- r->player.plane_y * sin_angle;
+	r->player.plane_y = old_plane_x * sin_angle
+		+ r->player.plane_y * cos_angle;
 	return (0);
 }
 

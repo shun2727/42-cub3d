@@ -12,7 +12,6 @@
 
 #include "render.h"
 
-// initialising everything
 void	init_renderer_side(t_render *r, t_texture *t, char *title)
 {
 	char	direction;
@@ -23,6 +22,7 @@ void	init_renderer_side(t_render *r, t_texture *t, char *title)
 	int		height;
 	int		screen_width;
 	int		screen_height;
+	double	plane_length;
 
 	r->texture = *t;
 	r->win.mlx = mlx_init();
@@ -95,18 +95,19 @@ void	init_renderer_side(t_render *r, t_texture *t, char *title)
 				row++;
 		}
 	}
+	plane_length = tan(FOV / 2.0);
 	if (direction == 'N')
 	{
 		r->player.dir_x = 0;
 		r->player.dir_y = -1;
-		r->player.plane_x = 0.66;
+		r->player.plane_x = plane_length;
 		r->player.plane_y = 0;
 	}
 	else if (direction == 'S')
 	{
 		r->player.dir_x = 0;
 		r->player.dir_y = 1;
-		r->player.plane_x = -0.66;
+		r->player.plane_x = -plane_length;
 		r->player.plane_y = 0;
 	}
 	else if (direction == 'W')
@@ -114,13 +115,13 @@ void	init_renderer_side(t_render *r, t_texture *t, char *title)
 		r->player.dir_x = -1;
 		r->player.dir_y = 0;
 		r->player.plane_x = 0;
-		r->player.plane_y = -0.66;
+		r->player.plane_y = -plane_length;
 	}
 	else
 	{
 		r->player.dir_x = 1;
 		r->player.dir_y = 0;
 		r->player.plane_x = 0;
-		r->player.plane_y = 0.66;
+		r->player.plane_y = plane_length;
 	}
 }

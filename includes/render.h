@@ -19,30 +19,38 @@
 #include <stdio.h>
 #include <sys/time.h>
 
-# include <X11/X.h>
-# include <X11/keysym.h>
 # include <math.h>
 # include <mlx.h>
 
+// window size
 # define WIN_WIDTH 600
 # define WIN_HEIGHT 600
-# define ESC_KEY		0xff1b
+
+// keycodes
+# define KEY_W		119
+# define KEY_S		115
+# define KEY_A		97
+# define KEY_D		100
+# define KEY_Q		113
+# define KEY_E		101
+# define KEY_LEFT	65361
+# define KEY_RIGHT	65363
+# define KEY_ESC	65307
+# define KEY_PRESS		2
+# define KEY_RELEASE	3
+# define MOUSE_MOVE		6
 # define CLOSE			17
+# define MOUSE_BUTTON1	1
+# define KEY_PRESS_MASK		(1L << 0)
+# define KEY_RELEASE_MASK	(1L << 1)
+# define MOUSE_MOVE_MASK	(1L << 6)
+
 # define GRID_CELL_SIZE 64
 
 # define PI 3.1415926535 // first 30
 # define FOV (PI/3)
-# define cell_size 64 // the map's grid cells sizes (64 * 64 pixels)
+# define GRID_CELL_SIZE 64  // the map's grid cells sizes (64 * 64 pixels)
 
-
-/*
-BONUS THAT WILL BE IMPLEMENTED:
-Bonus list:
-• Wall collisions.
-• Rotate the point of view with the mouse.
-• Doors which can open and close. // up to you
-
-*/
 
 typedef struct s_player
 {
@@ -56,7 +64,6 @@ typedef struct s_player
 
     double plane_x;
     double plane_y;
-
 } t_player;
 
 
@@ -117,74 +124,35 @@ typedef struct s_ray
 }	t_ray;
 
 
-// MAIN RENDERING STRUCT THAT WILL BE USED
-// BASICALLY JUST DATA CARRYIGN EVERYTHING
 typedef struct s_render
 {
-	t_texture	texture; // remaining this to transfer into player
+	t_texture	texture;
 	t_player	player;
 	t_controls	controls;
 	t_ray		ray;
 	int			width;
 	int			height;
-	t_window	win; // finished with init
-	t_img		img; // finished with init
+	t_window	win;
+	t_img		img;
 	t_img		wall[4];
 }	t_render;
 
-/*
-void	init_renderer_side(t_vars *vars, char **argv)
-{
-	vars->mlx = mlx_init();
-	vars->win = mlx_new_window(vars->mlx, WIN_WIDTH, WIN_HEIGHT, argv[1]);
-	vars->img.img_ptr = mlx_new_image(vars->mlx, WIN_WIDTH, WIN_HEIGHT);
-	vars->img.addrs = mlx_get_data_addr(vars->img.img_ptr,
-			&vars->img.bits_per_pixel, &vars->img.line_len, &vars->img.endian);
-	// vars->magnify = (WIN_WIDTH / vars->map.width) / MAGNIFY_SCALE; // for minimap if want to implement
-}
-*/
-
-// put pixel func
-// put_pixel();
-
-// MAIN FUNCTION
-// draw(t_texture t);
-
-/*
-typedef struct s_vars
-{
-	t_img	img;
-	t_coor	coord;
-	void	*mlx;
-	void	*win;
-	float	magnify;
-}	t_vars;
-*/
-
-// render.c
 int		render(t_texture *t);
-
-// init.c
 void	init_renderer_side(t_render *r, t_texture *t, char *title);
 
-// shoot_rays.c
 void	init_ray(t_render *r, int x);
 void	perform_dda(t_render *r);
 void	calculate_wall_distance(t_render *r);
 
-// draw.c
 void	draw_wall_column(t_render *r, int x);
 void	render_background(t_render *r);
 
-// put_pixel.c
 void	put_pixel(t_render *r, int x, int y, int color);
 
-// colors.c
 int		rgb_to_int(int rgb[3]);
 int		wall_color(t_render *r);
 int		texture_pixel(t_img *texture, int x, int y);
 
-// hooks.c
 int		close_window(t_render *r);
 int		key_hook(int keycode, t_render *r);
 int		key_release_hook(int keycode, t_render *r);
@@ -192,7 +160,6 @@ int		mouse_button_hook(int button, int x, int y, t_render *r);
 int		update_held_keys(t_render *r);
 int		mouse_hook(int x, int y, t_render *r);
 
-// movement.c
 int		is_walkable(t_render *r, double x, double y);
 int		move_forward(t_render *r, double distance);
 int		move_backward(t_render *r, double distance);
@@ -204,8 +171,3 @@ int		rotate_by(t_render *r, double angle);
 void	adjust_pitch(t_render *r, double amount);
 
 #endif
-
-
-
-// try to create an mlx loop that creates dots on the screen for each 1 and P there is 
-// (Creating a box basically)

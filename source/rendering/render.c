@@ -65,10 +65,11 @@ int	render(t_texture *t)
 	init_renderer_side(&r, t, "Cub3D");
 	mlx_do_key_autorepeaton(r.win.mlx);
 	mlx_loop_hook(r.win.mlx, game_loop, &r);
-	mlx_hook(r.win.mlx_win, KeyPress, KeyPressMask, key_hook, &r);
-	mlx_hook(r.win.mlx_win, KeyRelease, KeyReleaseMask, key_release_hook, &r);
+	mlx_hook(r.win.mlx_win, KEY_PRESS, KEY_PRESS_MASK, key_hook, &r);
+	mlx_hook(r.win.mlx_win, KEY_RELEASE, KEY_RELEASE_MASK,
+		key_release_hook, &r);
 	mlx_hook(r.win.mlx_win, CLOSE, 1L << 1, close_window, &r);
-	mlx_hook(r.win.mlx_win, MotionNotify, PointerMotionMask, mouse_hook, &r);
+	mlx_hook(r.win.mlx_win, MOUSE_MOVE, MOUSE_MOVE_MASK, mouse_hook, &r);
 	mlx_mouse_hook(r.win.mlx_win, mouse_button_hook, &r);
 	mlx_loop(r.win.mlx);
 	destroy_renderer(&r);

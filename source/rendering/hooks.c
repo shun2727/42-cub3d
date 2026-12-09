@@ -18,17 +18,17 @@
 
 static void	set_key_state(int keycode, t_render *r, int pressed)
 {
-	if (keycode == XK_w || keycode == XK_W)
+	if (keycode == KEY_W)
 		r->controls.forward = pressed;
-	if (keycode == XK_s || keycode == XK_S)
+	if (keycode == KEY_S)
 		r->controls.backward = pressed;
-	if (keycode == XK_a || keycode == XK_A)
+	if (keycode == KEY_A)
 		r->controls.left = pressed;
-	if (keycode == XK_d || keycode == XK_D)
+	if (keycode == KEY_D)
 		r->controls.right = pressed;
-	if (keycode == XK_q || keycode == XK_Q)
+	if (keycode == KEY_Q || keycode == KEY_LEFT)
 		r->controls.turn_left = pressed;
-	if (keycode == XK_e || keycode == XK_E)
+	if (keycode == KEY_E || keycode == KEY_RIGHT)
 		r->controls.turn_right = pressed;
 }
 
@@ -49,7 +49,7 @@ int	mouse_button_hook(int button, int x, int y, t_render *r)
 {
 	(void)x;
 	(void)y;
-	if (button != Button1)
+	if (button != MOUSE_BUTTON1)
 		return (0);
 	r->player.mouse_locked = !r->player.mouse_locked;
 	if (r->player.mouse_locked)
@@ -104,16 +104,8 @@ int	update_held_keys(t_render *r)
 int	key_hook(int keycode, t_render *r)
 {
 	set_key_state(keycode, r, 1);
-	if (keycode == ESC_KEY)
+	if (keycode == KEY_ESC)
 		close_window(r);
-	if (keycode == 0xff51) // mouse
-		rotate_by(r, -0.1);
-	if (keycode == 0xff53) // mouse 
-		rotate_by(r, 0.1);
-	if (keycode == XK_Up)
-		adjust_pitch(r, 20);
-	if (keycode == XK_Down)
-		adjust_pitch(r, -20);
 	return (0);
 }
 
