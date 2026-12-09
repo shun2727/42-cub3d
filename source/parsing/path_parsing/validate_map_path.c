@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/26 17:32:03 by syee              #+#    #+#             */
-/*   Updated: 2026/12/01 16:57:29 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/09 13:31:31 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,26 +42,31 @@ bool	dup_map(char ori_map[MAP_SIZE][MAP_SIZE],
  * @param row 
  * @param col 
  * @param map
- * @param fill The character to fill the map with, used so that it can pad 
- * whitespaces in the original map with '0', this reduces the need to create a
- * new map
  * @return 0 on success, 1 on failure
  */
 int	flood_inside_map(int row, int col, char (*map)[MAP_SIZE][MAP_SIZE])
 {
-	static int	flag;
-
-	if (flag == 1)
-		return (flag);
 	if (col + 1 < MAP_SIZE)
-		flag = check_position(row, col + 1, map);
+	{
+		if (check_position(row, col + 1, map) != 0)
+			return (1);
+	}
 	if (col - 1 >= 0)
-		flag = check_position(row, col - 1, map);
+	{
+		if (check_position(row, col - 1, map) != 0)
+			return (1);
+	}
 	if (row + 1 < MAP_SIZE)
-		flag = check_position(row + 1, col, map);
+	{
+		if (check_position(row + 1, col, map) != 0)
+			return (1);
+	}
 	if (row - 1 >= 0)
-		flag = check_position(row - 1, col, map);
-	return (flag);
+	{
+		if (check_position(row - 1, col, map) != 0)
+			return (1);
+	}
+	return (0);
 }
 
 /**
