@@ -54,9 +54,12 @@ int	mouse_button_hook(int button, int x, int y, t_render *r)
 	r->player.mouse_locked = !r->player.mouse_locked;
 	if (r->player.mouse_locked)
 	{
+		mlx_mouse_hide(r->win.mlx, r->win.mlx_win);
 		mlx_mouse_move(r->win.mlx, r->win.mlx_win,
 			r->width / 2, r->height / 2);
 	}
+	else
+		mlx_mouse_show(r->win.mlx, r->win.mlx_win);
 	return (0);
 }
 
