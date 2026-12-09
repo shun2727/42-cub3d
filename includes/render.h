@@ -22,6 +22,10 @@
 # include <math.h>
 # include <mlx.h>
 
+// window size for rendering owo
+#define MAX_RENDER_WIDTH 2024
+#define MAX_RENDER_HEIGHT 1768
+
 // keycodes
 # define KEY_W		119
 # define KEY_S		115

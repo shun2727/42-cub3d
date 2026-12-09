@@ -12,9 +12,6 @@
 
 #include "render.h"
 
-#define MAX_RENDER_WIDTH 2024
-#define MAX_RENDER_HEIGHT 1768
-
 void	init_renderer_side(t_render *r, t_texture *t, char *title)
 {
 	char	direction;
