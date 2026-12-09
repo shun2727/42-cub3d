@@ -35,6 +35,8 @@ int	texture_pixel(t_img *texture, int x, int y)
 		|| y < 0 || y >= texture->height)
 		return (0);
 	i = x * texture->bits_per_pixel / 8 + y * texture->line_len;
+	if (texture->bits_per_pixel == 32 && !texture->endian)
+		return (*(unsigned int *)(texture->addrs + i) & 0x00ffffff);
 	if (texture->endian)
 		return ((unsigned char)texture->addrs[i] << 16
 			| (unsigned char)texture->addrs[i + 1] << 8

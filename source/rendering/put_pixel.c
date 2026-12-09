@@ -22,10 +22,7 @@ void	put_pixel(t_render *r, int x, int y, int color)
 		i = x * r->img.bits_per_pixel / 8 + y * r->img.line_len;
 		if (r->img.bits_per_pixel == 32 && !r->img.endian)
 		{
-			r->img.addrs[i] = color;
-			r->img.addrs[i + 1] = color >> 8;
-			r->img.addrs[i + 2] = color >> 16;
-			r->img.addrs[i + 3] = 0;
+			*(unsigned int *)(r->img.addrs + i) = (unsigned int)color;
 			return ;
 		}
 		bytes = r->img.bits_per_pixel / 8;

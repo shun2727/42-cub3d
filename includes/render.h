@@ -22,10 +22,6 @@
 # include <math.h>
 # include <mlx.h>
 
-// window size
-# define WIN_WIDTH 600
-# define WIN_HEIGHT 600
-
 // keycodes
 # define KEY_W		119
 # define KEY_S		115

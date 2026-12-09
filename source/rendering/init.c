@@ -12,6 +12,9 @@
 
 #include "render.h"
 
+#define MAX_RENDER_WIDTH 2024
+#define MAX_RENDER_HEIGHT 1768
+
 void	init_renderer_side(t_render *r, t_texture *t, char *title)
 {
 	char	direction;
@@ -26,15 +29,17 @@ void	init_renderer_side(t_render *r, t_texture *t, char *title)
 
 	r->texture = *t;
 	r->win.mlx = mlx_init();
-	r->width = WIN_WIDTH;
-	r->height = WIN_HEIGHT;
 	screen_width = 0;
 	screen_height = 0;
 	mlx_get_screen_size(r->win.mlx, &screen_width, &screen_height);
 	if (screen_width > 0 && screen_height > 0)
 	{
-		r->width = screen_width * 110 / 100;
-		r->height = screen_height * 110 / 100;
+		r->width = screen_width;
+		r->height = screen_height;
+		if (r->width > MAX_RENDER_WIDTH)
+			r->width = MAX_RENDER_WIDTH;
+		if (r->height > MAX_RENDER_HEIGHT)
+			r->height = MAX_RENDER_HEIGHT;
 	}
 	r->win.mlx_win = mlx_new_window(r->win.mlx, r->width, r->height, title);
 	r->img.ptr = mlx_new_image(r->win.mlx, r->width, r->height);
