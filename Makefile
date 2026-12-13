@@ -28,7 +28,8 @@ source/rendering/init.c \
 source/rendering/movement.c \
 source/rendering/put_pixel.c \
 source/rendering/render.c \
-source/rendering/shoot_rays.c
+source/rendering/shoot_rays.c \
+source/init_helper.c
 
 
 OBJ_DIR = build

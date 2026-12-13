@@ -140,6 +140,8 @@ typedef struct s_render
 int		render(t_texture *t);
 void	init_renderer_side(t_render *r, t_texture *t, char *title);
 
+void	init_player_dir(t_render *r, t_texture *t);
+
 void	init_ray(t_render *r, int x);
 void	perform_dda(t_render *r);
 void	calculate_wall_distance(t_render *r);
