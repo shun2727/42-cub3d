@@ -63,6 +63,25 @@ int	mouse_button_hook(int button, int x, int y, t_render *r)
 	return (0);
 }
 
+void	move_player(t_render *r, double distance, double delta_time)
+{
+	double					turn;
+
+	turn = TURN_SPEED * delta_time;
+	if (r->controls.forward)
+		move_forward(r, distance);
+	if (r->controls.backward)
+		move_backward(r, distance);
+	if (r->controls.left)
+		move_left(r, distance);
+	if (r->controls.right)
+		move_right(r, distance);
+	if (r->controls.turn_left)
+		rotate_by(r, -turn);
+	if (r->controls.turn_right)
+		rotate_by(r, turn);
+}
+
 int	update_held_keys(t_render *r)
 {
 	static struct timeval	last_update;
@@ -70,7 +89,6 @@ int	update_held_keys(t_render *r)
 	struct timeval			now;
 	double					delta_time;
 	double					distance;
-	double					turn;
 
 	if (gettimeofday(&now, NULL) != 0)
 		return (perror("gettimeofday"), 1);
@@ -88,20 +106,7 @@ int	update_held_keys(t_render *r)
 	if (delta_time > MAX_FRAME_DELTA)
 		delta_time = MAX_FRAME_DELTA;
 	distance = MOVE_SPEED * delta_time;
-	turn = TURN_SPEED * delta_time;
-	if (r->controls.forward)
-		move_forward(r, distance);
-	if (r->controls.backward)
-		move_backward(r, distance);
-	if (r->controls.left)
-		move_left(r, distance);
-	if (r->controls.right)
-		move_right(r, distance);
-	if (r->controls.turn_left)
-		rotate_by(r, -turn);
-	if (r->controls.turn_right)
-		rotate_by(r, turn);
-	return (0);
+	return (move_player(r, distance, delta_time), 0);
 }
 
 int	key_hook(int keycode, t_render *r)

@@ -48,7 +48,7 @@ static void	if_dir_w_or_e(t_render *r, double plane_length, char direction)
 	}
 }
 
-void init_player_dir(t_render *r, t_texture *t)
+void	init_player_dir(t_render *r, t_texture *t)
 {
 	char	direction;
 	double	plane_length;
