@@ -57,7 +57,6 @@ void	init_ray(t_render *r, int x)
 		r->ray.delta_dist_y = 1e30;
 	else
 		r->ray.delta_dist_y = fabs(1.0 / r->ray.dir_y);
-	
 	init_ray_dir_xy(r);
 }
 
@@ -124,7 +123,6 @@ void	calculate_wall_distance(t_render *r)
 	line_height = (int)(r->height / r->ray.perp_wall_dist);
 	if (line_height < 1)
 		line_height = 1;
-	/* Keep the full projection; draw_start and draw_end are screen-clipped. */
 	r->ray.projected_height = line_height;
 	r->ray.projected_start = -line_height / 2 + r->height / 2
 		+ (int)r->player.pitch;

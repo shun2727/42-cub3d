@@ -12,47 +12,6 @@
 
 #include "render.h"
 
-static void	fill_background_row(t_render *r, int y, int color)
-{
-	char	*row;
-	unsigned int	*pixels;
-	int		x;
-	int		i;
-
-	if (r->img.bits_per_pixel != 32)
-	{
-		x = 0;
-		while (x < r->width)
-		{
-			put_pixel(r, x, y, color);
-			x++;
-		}
-		return ;
-	}
-	row = r->img.addrs + y * r->img.line_len;
-	if (!r->img.endian)
-	{
-		pixels = (unsigned int *)row;
-		x = 0;
-		while (x < r->width)
-		{
-			pixels[x] = (unsigned int)color;
-			x++;
-		}
-		return ;
-	}
-	x = 0;
-	while (x < r->width)
-	{
-		i = x * 4;
-		row[i] = color >> 16;
-		row[i + 1] = color >> 8;
-		row[i + 2] = color;
-		row[i + 3] = 0;
-		x++;
-	}
-}
-
 void	render_background(t_render *r)
 {
 	int	y;
@@ -75,52 +34,31 @@ void	render_background(t_render *r)
 	}
 }
 
+static void	draw_wall_textured(t_render *r, int x, int y, t_img *texture)
+{
+	t_wall_col	c;
+
+	c.x = x;
+	c.y = y;
+	init_wall_col(&c, r, texture);
+	while (c.y <= r->ray.draw_end)
+	{
+		draw_wall_pixel(&c);
+		c.y++;
+	}
+}
+
 void	draw_wall_column(t_render *r, int x)
 {
-	int	y;
-	int	texture_x;
-	int	texture_y;
-	int	line_height;
-	int	fallback_color;
-	int	texture_fast;
-	unsigned int	pixel;
-	double	texture_step;
-	double	texture_pos;
+	int		y;
+	int		fallback_color;
 	t_img	*texture;
 
 	y = r->ray.draw_start;
 	texture = &r->wall[r->ray.wall_texture];
-	line_height = r->ray.projected_height;
 	if (texture->ptr)
 	{
-		texture_x = (int)(r->ray.wall_x * texture->width);
-		if ((r->ray.wall_hit == 'x' && r->ray.dir_x < 0)
-			|| (r->ray.wall_hit == 'y' && r->ray.dir_y > 0))
-			texture_x = texture->width - texture_x - 1;
-		texture_step = (double)texture->height / line_height;
-		texture_pos = (y - r->ray.projected_start) * texture_step;
-		texture_fast = (texture->addrs && texture->width > 0
-				&& texture->height > 0 && texture_x >= 0
-				&& texture_x < texture->width
-				&& texture->bits_per_pixel == 32 && !texture->endian);
-		while (y <= r->ray.draw_end)
-		{
-			texture_y = (int)texture_pos;
-			if (texture_y >= texture->height)
-				texture_y = texture->height - 1;
-			if (texture_fast && texture_y >= 0)
-			{
-				pixel = *(unsigned int *)(texture->addrs
-						+ texture_y * texture->line_len + texture_x * 4);
-				pixel &= 0x00ffffff;
-				put_pixel(r, x, y, (int)pixel);
-			}
-			else
-				put_pixel(r, x, y, texture_pixel(texture,
-						texture_x, texture_y));
-			texture_pos += texture_step;
-			y++;
-		}
+		draw_wall_textured(r, x, y, texture);
 		return ;
 	}
 	fallback_color = wall_color(r);

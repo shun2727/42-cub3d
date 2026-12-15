@@ -51,6 +51,10 @@
 # define FOV (PI/3)
 # define GRID_CELL_SIZE 64  // the map's grid cells sizes (64 * 64 pixels)
 
+// hooks.c
+#define MOVE_SPEED 4.8
+#define TURN_SPEED 3.144
+#define MAX_FRAME_DELTA 0.05
 
 typedef struct s_player
 {
@@ -137,39 +141,66 @@ typedef struct s_render
 	t_img		wall[4];
 }	t_render;
 
-int		render(t_texture *t);
-void	init_renderer_side(t_render *r, t_texture *t, char *title);
+typedef struct s_wall_col
+{
+	t_render	*r;
+	t_img		*texture;
+	int			x;
+	int			y;
+	int			texture_x;
+	int			texture_fast;
+	double		texture_pos;
+	double		texture_step;
+}	t_wall_col;
 
-void	init_player_dir(t_render *r, t_texture *t);
+int			render(t_texture *t);
+void		init_renderer_side(t_render *r, t_texture *t, char *title);
 
-void	init_ray(t_render *r, int x);
-void	perform_dda(t_render *r);
-void	calculate_wall_distance(t_render *r);
+void		init_player_dir(t_render *r, t_texture *t);
 
-void	draw_wall_column(t_render *r, int x);
-void	render_background(t_render *r);
+void		init_ray(t_render *r, int x);
+void		perform_dda(t_render *r);
+void		calculate_wall_distance(t_render *r);
 
-void	put_pixel(t_render *r, int x, int y, int color);
+void		draw_wall_column(t_render *r, int x);
+void		render_background(t_render *r);
 
-int		rgb_to_int(int rgb[3]);
-int		wall_color(t_render *r);
-int		texture_pixel(t_img *texture, int x, int y);
+void		put_pixel(t_render *r, int x, int y, int color);
 
+int			rgb_to_int(int rgb[3]);
+int			wall_color(t_render *r);
+int			texture_pixel(t_img *texture, int x, int y);
+void	fill_background_row(t_render *r, int y, int color);
+
+int			close_window(t_render *r);
+int			key_hook(int keycode, t_render *r);
+int			key_release_hook(int keycode, t_render *r);
+int			mouse_button_hook(int button, int x, int y, t_render *r);
+int			update_held_keys(t_render *r);
+int			mouse_hook(int x, int y, t_render *r);
+
+int			is_walkable(t_render *r, double x, double y);
+int			move_forward(t_render *r, double distance);
+int			move_backward(t_render *r, double distance);
+int			move_left(t_render *r, double distance);
+int			move_right(t_render *r, double distance);
+int			rotate_left(t_render *r);
+int			rotate_right(t_render *r);
+int			rotate_by(t_render *r, double angle);
+void		adjust_pitch(t_render *r, double amount);
+int			can_move_to(t_render *r, double x, double y);
+
+
+void	move_player(t_render *r, double distance, double delta_time);
+void	set_key_state(int keycode, t_render *r, int pressed);
 int		close_window(t_render *r);
-int		key_hook(int keycode, t_render *r);
-int		key_release_hook(int keycode, t_render *r);
-int		mouse_button_hook(int button, int x, int y, t_render *r);
-int		update_held_keys(t_render *r);
-int		mouse_hook(int x, int y, t_render *r);
 
-int		is_walkable(t_render *r, double x, double y);
-int		move_forward(t_render *r, double distance);
-int		move_backward(t_render *r, double distance);
-int		move_left(t_render *r, double distance);
-int		move_right(t_render *r, double distance);
-int		rotate_left(t_render *r);
-int		rotate_right(t_render *r);
-int		rotate_by(t_render *r, double angle);
-void	adjust_pitch(t_render *r, double amount);
+//draw_wall.c
+void	flip_texture_x(t_render *r, t_img *texture, int *texture_x);
+void	init_wall_col(t_wall_col *c, t_render *r, t_img *texture);
+void	draw_wall_pixel_fast(t_wall_col *c, int texture_y);
+void	draw_wall_pixel(t_wall_col *c);
+
+
 
 #endif
