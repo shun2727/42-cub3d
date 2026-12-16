@@ -12,10 +12,30 @@
 
 #include "render.h"
 
+static void	put_pixel_bytes(t_render *r, int i, int color)
+{
+	int	bytes;
+
+	bytes = r->img.bits_per_pixel / 8;
+	if (r->img.endian)
+	{
+		r->img.addrs[i] = color >> 16;
+		r->img.addrs[i + 1] = color >> 8;
+		r->img.addrs[i + 2] = color;
+	}
+	else
+	{
+		r->img.addrs[i] = color;
+		r->img.addrs[i + 1] = color >> 8;
+		r->img.addrs[i + 2] = color >> 16;
+	}
+	if (bytes == 4)
+		r->img.addrs[i + 3] = 0;
+}
+
 void	put_pixel(t_render *r, int x, int y, int color)
 {
-	int		i;
-	int		bytes;
+	int	i;
 
 	if (x >= 0 && x < r->width && y >= 0 && y < r->height)
 	{
@@ -25,20 +45,6 @@ void	put_pixel(t_render *r, int x, int y, int color)
 			*(unsigned int *)(r->img.addrs + i) = (unsigned int)color;
 			return ;
 		}
-		bytes = r->img.bits_per_pixel / 8;
-		if (r->img.endian)
-		{
-			r->img.addrs[i] = color >> 16;
-			r->img.addrs[i + 1] = color >> 8;
-			r->img.addrs[i + 2] = color;
-		}
-		else
-		{
-			r->img.addrs[i] = color;
-			r->img.addrs[i + 1] = color >> 8;
-			r->img.addrs[i + 2] = color >> 16;
-		}
-		if (bytes == 4)
-			r->img.addrs[i + 3] = 0;
+		put_pixel_bytes(r, i, color);
 	}
 }

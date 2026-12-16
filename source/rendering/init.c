@@ -12,38 +12,14 @@
 
 #include "render.h"
 
-void	init_renderer_side(t_render *r, t_texture *t, char *title)
+void	init_wall_textures(t_render *r, t_texture *t)
 {
-	char	direction;
-	int		row;
-	int		col;
 	int		i;
 	int		width;
 	int		height;
-	int		screen_width;
-	int		screen_height;
-	double	plane_length;
 
-	r->texture = *t;
-	r->win.mlx = mlx_init();
-	screen_width = 0;
-	screen_height = 0;
-	mlx_get_screen_size(r->win.mlx, &screen_width, &screen_height);
-	if (screen_width > 0 && screen_height > 0)
-	{
-		r->width = screen_width;
-		r->height = screen_height;
-		if (r->width > MAX_RENDER_WIDTH)
-			r->width = MAX_RENDER_WIDTH;
-		if (r->height > MAX_RENDER_HEIGHT)
-			r->height = MAX_RENDER_HEIGHT;
-	}
-	r->win.mlx_win = mlx_new_window(r->win.mlx, r->width, r->height, title);
-	r->img.ptr = mlx_new_image(r->win.mlx, r->width, r->height);
-	r->img.addrs = mlx_get_data_addr(r->img.ptr,
-			&r->img.bits_per_pixel, &r->img.line_len, &r->img.endian);
-	i = 0;
-	while (i < 4)
+	i = -1;
+	while (++i < 4)
 	{
 		r->wall[i].ptr = NULL;
 		r->wall[i].addrs = NULL;
@@ -62,8 +38,38 @@ void	init_renderer_side(t_render *r, t_texture *t, char *title)
 						&r->wall[i].line_len, &r->wall[i].endian);
 			}
 		}
-		i++;
 	}
+}
+
+void	init_win_and_img(t_render *r, char *title)
+{
+	int		screen_width;
+	int		screen_height;
+
+	r->win.mlx = mlx_init();
+	screen_width = 0;
+	screen_height = 0;
+	mlx_get_screen_size(r->win.mlx, &screen_width, &screen_height);
+	if (screen_width > 0 && screen_height > 0)
+	{
+		r->width = screen_width;
+		r->height = screen_height;
+		if (r->width > MAX_RENDER_WIDTH)
+			r->width = MAX_RENDER_WIDTH;
+		if (r->height > MAX_RENDER_HEIGHT)
+			r->height = MAX_RENDER_HEIGHT;
+	}
+	r->win.mlx_win = mlx_new_window(r->win.mlx, r->width, r->height, title);
+	r->img.ptr = mlx_new_image(r->win.mlx, r->width, r->height);
+	r->img.addrs = mlx_get_data_addr(r->img.ptr,
+			&r->img.bits_per_pixel, &r->img.line_len, &r->img.endian);
+}
+
+void	init_renderer_side(t_render *r, t_texture *t, char *title)
+{
+	r->texture = *t;
+	init_win_and_img(r, title);
+	init_wall_textures(r, t);
 	r->player.x = t->player_x + 0.5;
 	r->player.y = t->player_y + 0.5;
 	r->player.pitch = 0;
@@ -74,56 +80,5 @@ void	init_renderer_side(t_render *r, t_texture *t, char *title)
 	r->controls.right = 0;
 	r->controls.turn_left = 0;
 	r->controls.turn_right = 0;
-	direction = t->player_dir;
-	if (direction != 'N' && direction != 'S'
-		&& direction != 'E' && direction != 'W')
-	{
-		row = 0;
-		while (row < MAP_SIZE)
-		{
-			col = 0;
-			while (col < MAP_SIZE && t->map[row][col] != '\0')
-			{
-				if (t->map[row][col] == 'N' || t->map[row][col] == 'S'
-					|| t->map[row][col] == 'E' || t->map[row][col] == 'W')
-				{
-					direction = t->map[row][col];
-					row = MAP_SIZE;
-					break ;
-				}
-				col++;
-			}
-			if (row < MAP_SIZE)
-				row++;
-		}
-	}
-	plane_length = tan(FOV / 2.0);
-	if (direction == 'N')
-	{
-		r->player.dir_x = 0;
-		r->player.dir_y = -1;
-		r->player.plane_x = plane_length;
-		r->player.plane_y = 0;
-	}
-	else if (direction == 'S')
-	{
-		r->player.dir_x = 0;
-		r->player.dir_y = 1;
-		r->player.plane_x = -plane_length;
-		r->player.plane_y = 0;
-	}
-	else if (direction == 'W')
-	{
-		r->player.dir_x = -1;
-		r->player.dir_y = 0;
-		r->player.plane_x = 0;
-		r->player.plane_y = -plane_length;
-	}
-	else
-	{
-		r->player.dir_x = 1;
-		r->player.dir_y = 0;
-		r->player.plane_x = 0;
-		r->player.plane_y = plane_length;
-	}
+	init_player_dir(r, t);
 }

@@ -28,7 +28,14 @@ source/rendering/init.c \
 source/rendering/movement.c \
 source/rendering/put_pixel.c \
 source/rendering/render.c \
-source/rendering/shoot_rays.c
+source/rendering/shoot_rays.c \
+source/rendering/init_helper.c \
+source/rendering/fill_background_row.c \
+source/rendering/hooks_helper.c \
+source/rendering/rotate_left_right.c \
+source/rendering/move.c \
+source/rendering/draw_wall.c
+
 
 
 OBJ_DIR = build
