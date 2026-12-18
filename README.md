@@ -65,6 +65,8 @@ By repeating this process from left to right, we gradually construct the wall ac
 
 ![Window divided into vertical strips](readme_assets/window_strips.png)
 
+![Horizontal rendering](readme_assets/horizontal_rendering.png)
+
 # 3. How Do We Render Other Walls?
 
 So far, we have only considered an example involving one wall directly in front of the player.
