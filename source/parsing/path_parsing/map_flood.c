@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 20:44:05 by syee              #+#    #+#             */
-/*   Updated: 2026/12/09 13:26:01 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/17 20:52:48 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ bool	is_outside(int row, int col, char map[MAP_SIZE][MAP_SIZE])
 	return (false);
 }
 
- /***
+/***
   * @brief Used by flood_inside_map, to check if the inner map is 
   * exposed to the outside starting from the player's position
   */

@@ -21,20 +21,20 @@ source/parsing/texture_parsing/parse_map_texture.c \
 source/parsing/path_parsing/validate_map_path.c \
 source/parsing/path_parsing/map_flood.c \
 source/parsing/clean_up/clean_up_and_debug.c \
-source/rendering/colors.c \
-source/rendering/draw.c \
-source/rendering/hooks.c \
-source/rendering/init.c \
-source/rendering/movement.c \
-source/rendering/put_pixel.c \
-source/rendering/render.c \
-source/rendering/shoot_rays.c \
-source/rendering/init_helper.c \
-source/rendering/fill_background_row.c \
-source/rendering/hooks_helper.c \
-source/rendering/rotate_left_right.c \
-source/rendering/move.c \
-source/rendering/draw_wall.c
+source/rendering/graphics/colors.c \
+source/rendering/graphics/draw.c \
+source/rendering/graphics/draw_wall.c \
+source/rendering/graphics/fill_background_row.c \
+source/rendering/graphics/put_pixel.c \
+source/rendering/graphics/render.c \
+source/rendering/initialization/init.c \
+source/rendering/initialization/init_helper.c \
+source/rendering/input/hooks.c \
+source/rendering/input/hooks_helper.c \
+source/rendering/movement/move.c \
+source/rendering/movement/movement.c \
+source/rendering/movement/rotate_left_right.c \
+source/rendering/raycasting/shoot_rays.c
 
 
 
