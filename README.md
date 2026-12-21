@@ -17,67 +17,48 @@ These flowcharts show how the configuration file, map, textures, and colors are 
 
 # 1.0 How Do We Draw a Wall onto the Window?
 
-To draw a wall onto the window, we use `putpixel()` to colour individual pixels.
+- To draw anything onto the window, we use `putpixel()` to colour individual pixels.
 ![Drawing individual pixels in the window](readme_assets/putpixel.png)
 
-However, before we can draw the wall, we need to determine its height on the screen.
-
-Imagine the player is standing directly in front of a wall, looking straight at it. The player's eye level is aligned with the middle of the wall.
-
-From this perspective, we can imagine two right-angled triangles:
-
-- One triangle extends from the player's eye level to the top of the wall.
-- The other triangle extends from the player's eye level to the bottom of the wall.
-
-Using trigonometry, we can determine how tall the wall appears on the screen.
-
-![Vertical wall projection](readme_assets/vertical_rendering.png)
+- What do we draw in this program ? **WALLS**
+	- However, before we can draw the wall, we need to determine its height on the screen.
+	- Imagine the player is standing directly in front of a wall, looking straight at it. The player's eye level is aligned with the middle of the wall.
+	- From this perspective, we can imagine two right-angled triangles:
+		- One triangle extends from the player's eye level to the top of the wall.
+		- The other triangle extends from the player's eye level to the bottom of the wall.
+	- Using trigonometry, we can determine how tall the wall appears on the screen.![Vertical wall projection](readme_assets/vertical_rendering.png)
 
 # 2.0 How Do We Render the Wall Across the Window?
-
 During the rendering process, we work from the left side of the window towards the right.
 
 ![Horizontal rendering](readme_assets/horizontal_rendering.png)
 
-Instead of drawing the entire wall at once, we calculate and draw it one vertical strip at a time.
-
-Each strip represents a small portion of the window.
-
-As we process each strip, we determine how tall the wall should appear at that particular position and draw the corresponding pixels.
-
-By repeating this process from left to right, we gradually construct the wall across the window.
-
+- Instead of drawing the entire wall at once, we calculate and draw it one vertical strip at a time.
+- Each strip represents a small portion of the window.
 
 # 3.0 Understanding the Field of View (FOV)
 
-Now that we understand how to draw walls, we need to determine what part of the game world the player can actually see.
+Now that we understand how to draw walls, we need to determine what part of the game world the player can actually see. This is where the Field of View (FOV) comes in.
 
-This is where the Field of View (FOV) comes in.
+- The FOV determines how wide the player's viewing area is.
 
-The FOV determines how wide the player's viewing area is.
+- For this example, we establish a horizontal FOV of 60 degrees. 
+	```
+	The viewing angle is divided into two equal parts:
 
-For this example, we establish a horizontal FOV of 60 degrees.
+	Half FOV = 60 / 2
+	Half FOV = 30 degrees
 
-The viewing angle is divided into two equal parts:
-
-Half FOV = 60 / 2
-
-Half FOV = 30 degrees
-
-Therefore:
-- Left boundary = -30 degrees.
-- Right boundary = +30 degrees.
-
-If we make the FOV narrower, we see a smaller portion of the world, making objects appear larger.
-
-If we make the FOV wider, we see a larger portion of the world, making objects appear smaller.
+	Therefore:
+	- Left boundary = -30 degrees.
+	- Right boundary = +30 degrees.
+	```
+- If we make the FOV narrower, we see a smaller portion of the world, making objects appear larger.
+- If we make the FOV wider, we see a larger portion of the world, making objects appear smaller.
 
 ![Field of view](readme_assets/FOV.png)
 
 Therefore, establishing the FOV is important because it determines the viewing boundaries of the camera and which parts of the world should be rendered.
-
-
-
 
 # 4.0 How Do We Determine What Is Inside the Field of View?
 
