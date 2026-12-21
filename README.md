@@ -64,62 +64,81 @@ Therefore, establishing the FOV is important because it determines the viewing b
 
 Now that we have established the horizontal FOV, how do we actually determine what the player sees within that viewing area?
 
-This figure shows how the plane is divided into angles, and how the player percieves them : 
-![Viewing angles for each player direction](readme_assets/map_angles.png)
+- This figure shows how the plane is divided into angles, and how the player percieves them : 
+	![Viewing angles for each player direction](readme_assets/map_angles.png)
 
-During the rendering process, we divide the window into several vertical strips and process them from left to right.
+- During the rendering process, we divide the window into several vertical strips and process them from left to right.
 
 ![Window divided into vertical strips](readme_assets/window_strips.png)
 
-Each strip corresponds to an imaginary line, known as a ray, which is cast from the player's position towards a particular direction within the established FOV.
+- Each strip corresponds to an imaginary line, known as a ray, which is cast from the player's position towards a particular direction within the established FOV or boundry.
 
 ![FOV boundaries and map coordinates](<readme_assets/FOV boundry.png>)
 
-The ray travels through the map until it encounters a wall. When it does, we record the intersection coordinates and calculate the distance between the player and the wall.
+- The ray travels through the map until it encounters a wall. When it does, we record the intersection coordinates and calculate the distance between the player and the wall.
 
 We repeat this process for every strip until we have determined what wall each strip should display.
 
+## 4.1 What Is A Ray And How Does It Work?
 
-## 4.1 Calculating the Ray Distance
+Now that we understand how rays are cast from the player's position, the next step is to determine how they travel through the map and detect walls.
 
-Now that we know the horizontal and vertical movement, we can use Pythagoras' theorem to calculate the distance travelled by the ray.
+- A ray is an imaginary line that travels from the player's position in a specific direction within the established FOV. Its purpose is to determine whether there is a wall in that direction and, if so, how far away it is.
+	- To determine whether a ray encounters a wall, we need to track its position as it travels through the map.
+	- One straightforward approach is to move along the ray in small increments, checking whether each new position falls inside a wall.
+	- We repeat this process until the ray eventually enters a wall.
 
-We need to determine whether each ray encounters a wall.
-
-One way would be to move along the ray in small increments and continuously check whether the current position is inside a wall.
-
+Once the ray hits a wall, we can record the intersection point and calculate the distance between the player's position and the wall.
 ![Ray stepping through map grid cells](readme_assets/incremental_stepping.png)
+This gives us the information needed to determine which wall should be displayed for the corresponding vertical strip of the screen
+
 
 
 ## 4.2 How Do We Make Raycasting More Efficient Using DDA?
-- write the cons of that method here
+As we saw in the previous section, one way to detect a wall is to move along the ray in small increments and check whether each position falls inside a wall.
 
-However, this can be inefficient because we might perform many checks on positions that are not important.
+However, this approach has a few drawbacks:
+
+    Unnecessary checks: We may check many positions within the same grid cell, even though nothing changes until the ray enters another cell.
+
+    Small increments: If the increments are too large, the ray might skip over a wall. If they are too small, we end up performing more checks than necessary.
+
+    Repeated calculations: We continuously check positions along the ray, even when we only need to know which grid cell the ray enters next.
 
 This is where DDA (Digital Differential Analyzer) comes in.
 
-Instead of moving along the ray in tiny increments, DDA takes advantage of how our map is divided into grid cells.
+Instead of moving along the ray in small increments, DDA takes advantage of how our map is divided into a grid.
 
-It works by checking which grid boundary the ray will encounter next:
+Rather than checking arbitrary positions along the ray, DDA calculates the distance to the next vertical and horizontal grid boundaries.
 
-- A vertical grid boundary, when moving into the next column.
-- A horizontal grid boundary, when moving into the next row.
+    Vertical boundary: The boundary between the current column and the next column.
 
-DDA calculates the distance to both boundaries and moves towards whichever one is closer.
+    Horizontal boundary: The boundary between the current row and the next row.
 
-Once it enters the next grid cell, it checks whether that cell contains a wall.
+DDA then determines which boundary the ray will reach first and advances to that intersection.
 
-If it does not, it repeats the process until it encounters a wall.
+Once the ray enters the next grid cell, we check whether that cell contains a wall.
 
-For our example, the player starts at (5,5) and casts a ray towards the northwest.
+    If it does, we have found the wall intersection.
 
-DDA checks the next horizontal and vertical grid boundaries and determines which one the ray reaches first.
+    If it does not, we repeat the process and move towards the next grid boundary.
 
-The ray reaches the horizontal boundary at Y = 4 first, at the intersection (4.423, 4).
+Example: Tracing a Ray Using DDA
 
-It then checks the grid cell entered by the ray to determine whether it contains a wall.
+Let's walk through an example where the player starts at position (5, 5) and casts a ray towards the northwest.
 
-This makes the process more efficient because instead of checking every small position along the ray, we only check the grid cells that the ray actually passes through.
+At each step, DDA calculates the distance to the next horizontal and vertical grid boundaries to determine which one the ray will encounter first.
+
+In this example, the ray reaches the horizontal grid boundary at Y = 4 first, at the intersection point (4.423, 4).
+
+Insert your DDA grid intersection illustration here.
+
+The ray then enters the neighbouring grid cell, where we check whether it contains a wall.
+
+If the cell is empty, DDA continues to the next closest grid boundary. This process repeats until the ray encounters a wall.
+
+By doing this, we only check the grid cells that the ray actually passes through, rather than checking multiple positions within the same cell.
+
 
 
 # 5.0 How Do We Calculate the Vertical Projection of the Wall?
