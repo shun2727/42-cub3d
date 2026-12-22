@@ -1,7 +1,7 @@
-NO ./tests/N.xpm
-SO ./tests/S.xpm
-WE ./tests/W.xpm
-EA ./tests/E.xpm
+NO ./tests/assets/N.xpm
+SO ./tests/assets/S.xpm
+WE ./tests/assets/W.xpm
+EA ./tests/assets/E.xpm
 F 20,80,40
 C 120,180,220
 

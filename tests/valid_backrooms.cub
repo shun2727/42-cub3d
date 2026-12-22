@@ -1,8 +1,8 @@
 
-NO ./tests/yellow_backrooms.xpm
-SO ./tests/yellow_backrooms.xpm
-WE ./tests/yellow_backrooms.xpm
-EA ./tests/yellow_backrooms.xpm
+NO ./tests/assets/yellow_backrooms.xpm
+SO ./tests/assets/yellow_backrooms.xpm
+WE ./tests/assets/yellow_backrooms.xpm
+EA ./tests/assets/yellow_backrooms.xpm
 
 F 99,69,44
 C 163,139,61

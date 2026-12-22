@@ -1,8 +1,8 @@
 
-NO ./tests/bnw.xpm
-SO ./tests/bnw.xpm
-WE ./tests/bnw.xpm
-EA ./tests/hah.xpm
+NO ./tests/assets/bnw.xpm
+SO ./tests/assets/bnw.xpm
+WE ./tests/assets/bnw.xpm
+EA ./tests/assets/hah.xpm
 
 F 0,0,0
 C 255,255,255

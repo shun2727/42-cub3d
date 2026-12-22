@@ -1,0 +1,11 @@
+NO ./tests/assets/N.xpm
+SO ./tests/assets/S.xpm
+WE ./tests/assets/W.xpm
+EA ./tests/assets/E.xpm
+F 50,50,50
+C 100,100,150
+
+111111
+100001
+100001
+111111

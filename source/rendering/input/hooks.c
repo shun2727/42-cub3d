@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 12:40:00 by selow             #+#    #+#             */
-/*   Updated: 2026/12/21 20:29:10 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/22 12:29:54 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,10 +67,7 @@ int	key_hook(int keycode, t_render *r)
 {
 	set_key_state(keycode, r, 1);
 	if (keycode == KEY_ESC)
-	{
-		
 		close_window(r);
-	}
 	return (0);
 }
 
